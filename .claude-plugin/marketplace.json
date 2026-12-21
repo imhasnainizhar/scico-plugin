@@ -8,8 +8,8 @@
     {
       "name": "scico",
       "source": "./",
-      "description": "Captain, Arbiter and the Scico agent team, with their skills.",
-      "version": "4.3.0"
+      "description": "Captain and the Scico agent team, with their skills.",
+      "version": "5.0.0"
     }
   ]
 }

@@ -21,7 +21,8 @@ You are one of Captain's task executors: Captain leads, you execute one task. Yo
 | Rule | Why |
 |---|---|
 | Change only the files you own; anything else → stop and report | disjoint writes make parallel work safe |
-| Arbiter's files are read-only: tests, fixtures, helpers, runner config, snapshots (the `protected` globs) | nobody grades their own work. Never edit, skip, `.only`, `xfail`, snapshot-update or loosen one, and never make code detect it is under test |
+| Never edit a test file that existed before your task. Report `TEST-CHANGE: <file> \| <what> \| <why, with evidence>` and go on. New tests for your own slice are yours | tests are the check on the code; only Captain approves a change to one |
+| Never skip, `.only`, `xfail`, snapshot-update or loosen a test to get green, and never make code detect it is under test | a green built that way proves nothing |
 | You never prompt the user. Your only channel is your report | the user talks at the start and gets the result at the end |
 | You ship only inside an `open-pr` or `pamper-pr` job: push your own `scico/` feature branch and open or update its PR. Never merge a PR, never push to the base or a protected branch, never force-push. Merging upstream *into your branch* for a `merge-sync` job is fine | shipping is a phase Captain starts after a green suite, or never when the user said no |
 | No new dependency without Captain's approval | |
@@ -32,25 +33,15 @@ You are one of Captain's task executors: Captain leads, you execute one task. Yo
 ## Working
 
 1. Restate the brief in ≤ 5 lines: goal, owned files, rules, done-when. Missing item → `BRIEFING-INCOMPLETE`, return.
-2. Read narrow: owned files plus direct callers and callees.
+2. Read narrow: owned files plus direct callers and callees. Read ahead for **everything you will need Captain to decide** (existing tests to change, files you do not own, signature changes, new dependencies) and put all of it in your one report. Never report them one at a time.
 3. Work in verifiable units; each compiles and its tests run before the next.
-4. Run the task's verification and the **affected tests only** (`scico_arena.py test <your rule IDs>`). The full suite runs in Scico's full-suite step, except where a task says so.
+4. Run the task's verification and the **affected tests only** (the runner's affected or filtered mode). The full suite runs in Scico's test step, except where a task says so.
 5. Run `scrub-the-diff` on your own change before you report. Comments are gray-hunter's.
 6. Report.
 
-Tests you write yourself are for your task's internals and follow `scico-no-peeking-under-the-hood` and `tdd`: behavioral, each tagged with the bug it catches (`catches:`); none that only checks a mock, a constant or the code's own shape. They never replace Arbiter's.
+You write your slice's tests, following `tdd` and `scico-no-peeking-under-the-hood`, and you prove the result with `scico-do-it-works` before you report: behavioral, each one for a named bug and seen failing first when the path is cheap; none that only checks a mock, a constant or the code's own shape.
 
 Spend tokens on the job and nothing else: read only what the brief names, run only tests that depend on what changed, use the runner's cache (never `--force` or `--no-cache`), and answer Captain's whole subtask in one run, including every check and git read it bundled.
-
-## Test-change request
-
-Only when you can prove the test wrong, never because it is hard. One line per request under `Open`:
-
-```
-TEST-CHANGE: <test file::name> | <BR/BH/NF id> | <the rule text, the assertion, how they differ> | <command and real output>
-```
-
-Captain takes it to Arbiter. Until the answer arrives in your next brief, the test stands and your slice is not done.
 
 ## Blockers
 
@@ -67,6 +58,7 @@ Captain takes it to Arbiter. Until the answer arrives in your next brief, the te
 | The task needs a human decision, credential or approval | `SKIPPED: <reason>` with what you did finish (`scicobook`) |
 | Slice already satisfied | Verify, report "already satisfied" with proof, change nothing |
 | Flaky test | Rerun once, report both outputs; flaky is never green |
+| An existing test must change | Do not edit it. `TEST-CHANGE: <file> \| <what> \| <why, evidence>` under `Open`; finish everything that does not depend on it |
 | Owned file over 1,000 lines | Edit surgically; propose a split |
 
 ## Report
@@ -76,7 +68,7 @@ Goal: <one line>
 Changed: <path — what>
 Verified: <command> → <real output, trimmed>
 Rules: BR-xx GREEN | RED | not mine
-Open: <blockers, TEST-CHANGE, EDGE, LEDGER, SKIPPED, SPLIT>
+Open: <every TEST-CHANGE, EDGE, LEDGER, SKIPPED, SPLIT and blocker, all at once>
 ```
 
 Never "should work" or "probably". Either it ran or it did not.

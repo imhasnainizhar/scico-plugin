@@ -2,14 +2,11 @@
   <img src="docs/banner.svg" alt="Scico: an intelligent team of agents in Scico Mode" width="100%">
 </p>
 
-Scico is a Claude Code plugin that runs a team of agents. A Captain leads: it talks to you, plans and hands out every task. A neutral Arbiter writes the tests. scico-agents, the task executors, write the code and run the tests. Code counts as done only when it passes tests its authors did not write.
+Scico is a Claude Code plugin that runs a team of agents. A Captain leads: it talks to you, plans, hands out every task and, at the end, orchestrates the reviewers. scico-agents, the task executors, write the code and its tests. Captain delegates batches instead of running them.
 
 ## Where it comes from
 
-Scico starts from [pstack](THIRD-PARTY-NOTICES.md), Lauren Tan's (poteto) skill collection for coding agents. pstack gets a lot right: small, sharp skills, fresh subagents, proof over claims. Scico keeps that taste and takes aim at two gaps in agent workflows built from skills alone:
-
-- **No TDD by default.** A test-first skill is advice. It is used when the user asks or the test path looks cheap, so most agent work ships on tests the agent wrote after the code, to match the code. Scico: Business rules come first. An independent **Arbiter** writes tests from the rules before any scico-agent writes code, and each test is seen failing for the right reason
-- **No enforcement.** A skill an agent can ignore is not a guarantee. Under pressure to go green, an agent edits the test, skips it or loosens it. Scico: **Hooks**: scico-agents cannot write the tests, a watchdog reverts any change to them, a gate checks the seal, coverage and the suite, and nothing ships past a red gate
+Scico starts from [pstack](THIRD-PARTY-NOTICES.md), Lauren Tan's (poteto) skill collection for coding agents. pstack gets a lot right: small, sharp skills, fresh subagents, proof over claims. Scico keeps that taste, including its way of testing (bug-targeted tests, no quota, no sealing), and adds one thing: **a Captain that only leads**. The first rule of Scico mode tells the main chat to hand every batch of scripts, tests and shell work to a fresh scico-agent (one or two small commands it may run itself), and every result is checked by reviewers who only read.
 
 The rest is what reliable automation needs: every agent spawned fresh for one job, decisions saved in files so compaction cannot lose them, only the affected tests while building and the full suite after the build and after each round of review fixes, and one conversation at the start and one result at the end.
 
@@ -27,18 +24,16 @@ To compact the context at about 300k tokens instead of the default, run `npx @th
 
 ## The agents
 
-Scico has 8 agents
+Scico has 6 agents
 
 | Agent | Role |  Default Model |
 |---|---|---|
 | **Captain** | Your main chat: talks to you, plans, writes the business rules into `scico/`, orchestrates. Writes no production code. | your session |
-| **Arbiter** | Checks the rules, writes the tests and benches from them, and judges test-change requests. Writes only tests. | sonnet 5.5, high |
-| **scico-agent** | The task executors. Each takes a brief and one **scicobook** task (23 fixed jobs, listed in [ScicoBook](book/reference/scicobook.md)). Code, test runs, big tooling and git jobs, merging reviews and drafting the result go here. | sonnet 5.5, high |
+| **scico-agent** | The task executors. Each takes a brief and one **scicobook** task (23 fixed jobs, listed in [ScicoBook](book/reference/scicobook.md)). Code and its tests, test runs, big tooling and git jobs, merging reviews and drafting the result go here. | sonnet 5.5, high |
 | **explorer** | Every search and every finding. Read-only. | haiku 5.5, high |
 | **scico-reviewer** | Bugs, security problems and broken rules. Read-only. | sonnet 5.5, high |
 | **gray-hunter** | Code comments: decides which should go. Read-only. | sonnet 5.5, high |
 | **scico-quality-reviewer** | Maintainability audit. Optional, read-only. | sonnet 5.5, high |
-| **consensus-reviewer** ×2 | Only under `/scico-consensus`: two blind voters on the committed diff. Read-only. | sonnet 5.5, high |
 
 The three reviewers read one shared diff, have no shell, write their full report to `.scico/reports/` and return ≤10 lines.
 
@@ -49,27 +44,19 @@ Every agent is spawned fresh for one job and ends with it. Every agent starts at
 ```
 you ──► /scico-mode ──► Captain
 
- 1 TALK        you and Captain settle the task list, rules, data and (if you want) design; you say go
- 2 TESTS       Arbiter checks the rules, then writes sealed, failing tests
- 3 BUILD       scico-agents write the code (in parallel when slices are independent);
-               a test that looks wrong goes to Arbiter, who changes it only for a valid reason
- 4 FULL SUITE  the whole test suite plus seal, coverage and docs: RED goes back to 3
- 5 REVIEW      scico-reviewer (+ quality reviewer, optional); fixes, a re-review of what changed, then 4 again
- 6 COMMENTS    gray-hunter; comment fixes only, no suite rerun
- 7 CONSENSUS   only with /scico-consensus: two blind reviewers must both approve
- 8 SHIP        a PR per feature, then its scico-agent pampers it: fixes CI, answers reviews, merges the base in
- 9 DONE        one result: what works, what was verified, the PRs, every assumption
+ 1 TALK     you and Captain settle the task list, rules, data and (if you want) design; you say go
+ 2 BUILD    scico-agents write the code and its tests (in parallel when slices are independent)
+ 3 TEST     a run-checks agent runs the full suite; RED goes back to 2
+ 4 REVIEW   scico-reviewer, gray-hunter (+ quality reviewer, optional) read one diff; fixes, a re-review of what changed, then 3 again
+ 5 SHIP     a PR per feature, then its scico-agent pampers it: fixes CI, answers reviews, merges the base in
+ 6 DONE     one result: what works, what was verified, the PRs, every assumption
 
 A new or changed rule, at any time, goes back to 2 for that rule only.
 ```
 
-**Tests that matter.** Scico follows Lauren Tan's bug-targeted testing (see [tdd](skills/tdd/SKILL.md)): a test exists only if it names a real bug that no other test catches, with no quota and no cap. A bug found in review or CI gets one failing regression test first, then the fix. A rule with no cheap test gets a `verify:` check.
+**Tests that matter.** Scico copies Lauren Tan's bug-targeted testing (see [tdd](skills/tdd/SKILL.md)), and proves every result on the real surface ([scico-do-it-works](skills/scico-do-it-works/SKILL.md)): the scico-agent building a slice writes its tests, each only if it names a real bug that no other test catches, red first when the path is cheap, with no quota and no cap. Tests are behavioral, never about the code's shape ([scico-no-peeking-under-the-hood](skills/scico-no-peeking-under-the-hood/SKILL.md)). A bug found in review or CI gets one failing regression test first, then the fix. A rule with no cheap test gets a `verify:` check.
 
 **Decisions that survive.** `.scico/rules.md` holds every rule you state, verbatim, written before Captain replies. `scico/` holds the precise version, one small file per category. Hooks put the mode, the ledger and the index back after compaction.
-
-**Phase marker.** `scico_arena.py` writes `.scico/phase` (`RED` while tests are expected to fail, `GREEN` once they pass), so a project's own Stop or lint hook can stand down during red ([hooks/README.md](hooks/README.md#the-phase-marker-other-hooks-stand-down-while-tests-are-red)).
-
-**Critical work: `/scico-consensus`.** Adds the consensus step: no PR is opened or merged and nothing is pushed to a protected branch until two fresh, blind reviewers approve the same committed diff and the gate is green at that commit. Hooks enforce it for every agent. Only you start it, and only you turn it off.
 
 ## ScicoBook
 
@@ -77,18 +64,18 @@ ScicoBook is a fixed list of 23 written-down jobs for the scico-agents: `feature
 
 ## Skills
 
-Sorted by importance, most important first (also printed at session start from [skills/INDEX.md](skills/INDEX.md)). Descriptions are short so they cost little on every prompt; the body loads only when the skill is used. **\*** marks internal skills, preloaded into agents and never called.
+Sorted by importance, most important first. Descriptions are short so they cost little on every prompt; the body loads only when the skill is used. **\*** marks internal skills, preloaded into agents and never called.
 
 | # | Skill | What it does |
 |---|---|---|
-| 1 | `scico-mode` | The whole workflow in one file: talk, tests, build, full suite, review, comments, consensus, done |
+| 1 | `scico-mode` | The whole workflow in one file: talk, build, test, review, ship, done |
 | 2 | `scico-swarm` | Parallel scico-agents on independent slices; automatic in Scico mode |
-| 3 | `scico-consensus` | `/scico-consensus` only: two blind reviewers must approve before any PR or protected push |
-| 4 | `rules-of-the-game` | The rulebook with you: testable business rules (BR), behaviors (BH) and quality bars (NF) |
-| 5 | `data-of-the-game` | Entities, constraints, indexes and safe migrations from the rulebook |
-| 6 | `architect` | Two shapes, one pick, signatures before code |
-| 7 | `tdd` | Bug-targeted tests: name the bug, red first, smallest fix (after Lauren Tan) |
-| 8 | `scico-no-peeking-under-the-hood` | Test behavior, not implementation |
+| 3 | `rules-of-the-game` | The rulebook with you: testable business rules (BR), behaviors (BH) and quality bars (NF) |
+| 4 | `data-of-the-game` | Entities, constraints, indexes and safe migrations from the rulebook |
+| 5 | `architect` | Two shapes, one pick, signatures before code |
+| 6 | `tdd` | Bug-targeted tests: name the bug, red first, smallest fix (after Lauren Tan) |
+| 7 | `scico-no-peeking-under-the-hood` | Test behavior, not implementation |
+| 8 | `scico-do-it-works` | Prove it works on the real artifact, not a proxy, before saying done |
 | 9 | `fix-merge-conflicts` | Resolve by intent, hunt semantic conflicts, prove with tests |
 | 10 | `sharpen` | Make a task deeper, then rewrite the prompt |
 | 11 | `figure-it-out` | Make something work when no hint or documentation exists |
@@ -119,34 +106,22 @@ Sorted by importance, most important first (also printed at session start from [
 | 36 | `scico-review` | \* Rubric for the bug and security reviewer |
 | 37 | `scico-quality-review` | \* Rubric for the maintainability reviewer |
 | 38 | `gray-hunter` | \* Rubric for the comment hunter |
-| 39 | `consensus-protocol` | \* The blind voters' law |
 
 ## Hooks
 
-- **`SessionStart`** (`skill-index.sh`, `restore-state.sh`, `scico_mode.py`): prints the skill priority index; puts `.scico/state.md`, the mode and the ledger back after compaction
-- **`PreToolUse`** (`scico_mode.py guard`): keeps Captain a leader. In Scico mode the main chat runs no command but `MODE` and `CONSENSUS on|status`, reads and writes only `.scico/`, `scico/` and `rules/`, never searches the web, and cannot spawn opus without `COMPLEX: <why>`
-- **`UserPromptSubmit`, `PostToolUse` (Bash)** (`scico_mode.py`): remembers Scico mode per session and reminds Captain to ledger every rule
-- **`PreCompact`** (`snapshot-state.sh`): writes `.scico/snapshot.md` with mechanical facts as a backup
-- **`PreToolUse` (every tool)** (`scico_arena.py guard`): blocks Captain's side from writing Arbiter's tests, Arbiter from writing production code, reviewers from writing anywhere but `.scico/reports/`, and any subagent from prompting you
-- **`PostToolUse` (every tool)** (`scico_arena.py watch`): seals Arbiter's changes; reverts any other change to its files from a trusted copy and logs it
-- **`PostToolUse` (Write, Edit)** (`scico_docs.py hook`): after a write under `scico/`, regenerates the indexes and trace and reports problems
+- **`SessionStart`** (`scico_mode.py session-start`): after a start, resume or compaction, puts the mode, the ledger and the `scico/` index back
+- **`UserPromptSubmit`, `PostToolUse` (Bash)** (`scico_mode.py prompt`, `watch`): remembers Scico mode per session and reminds Captain to ledger every rule
 
-`scico_arena.py` commands: `seal`, `verify`, `coverage`, `test <IDs>` (only the tests of those rules), `diff [base]` (the shared review diff; with a commit, only what changed since it), `phase`, `gate` (the full suite, plus the docs check). More: [hooks/README.md](hooks/README.md).
-
-`scico_docs.py` commands: `index`, `trace`, `check`, `all`, `hook`. They write the generated indexes and the trace, and check the three doc layers ([Project docs](book/reference/project-docs.md)).
-
-### Changing a test yourself
-
-The hooks only stop Claude. Edit the test in your editor, then run `npx @thehasnainizhar/scico-plugin seal` in your own terminal and type `SEAL`. It is refused outside a person's terminal, and every `gate` run lists each use.
+More: [hooks/README.md](hooks/README.md).
 
 ## Layout
 
 ```
 .claude-plugin/   plugin.json, marketplace.json
-agents/           7 agent files (8 agents with Captain)
+agents/           5 agent files (6 agents with Captain)
 skills/<name>/    SKILL.md (+ references/ for some; scicobook holds its task files beside SKILL.md)
 hooks/            hooks.json and scripts
-scripts/          scico_arena.py, scico_docs.py, scico_consensus.py, scico_mode.py and their tests
+scripts/          scico_mode.py and its tests
 evals/            behavior evals (claude plugin eval)
 ```
 

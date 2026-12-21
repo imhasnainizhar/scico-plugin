@@ -1,5 +1,5 @@
 ---
-description: All 40 skills in one table, most important first.
+description: All 38 skills in one table, most important first.
 ---
 
 # Skills
@@ -10,14 +10,14 @@ Credit: several skills are adapted from Lauren Tan's pstack. See [THIRD-PARTY-NO
 
 | # | Skill | What it does |
 |---|---|---|
-| 1 | `scico-mode` | The whole workflow in one file: talk, tests, build, full suite, review, comments, consensus, done |
+| 1 | `scico-mode` | The whole workflow in one file: talk, build, test, review, ship, done |
 | 2 | `scico-swarm` | Parallel scico-agents on independent slices; automatic in Scico mode |
-| 3 | `scico-consensus` | `/scico-consensus` only: two blind reviewers must approve before any PR or protected push |
-| 4 | `rules-of-the-game` | The rulebook with you: testable business rules (BR), behaviors (BH) and quality bars (NF) |
-| 5 | `data-of-the-game` | Entities, constraints, indexes and safe migrations from the rulebook |
-| 6 | `architect` | Two shapes, one pick, signatures before code |
-| 7 | `tdd` | Bug-targeted tests: name the bug, red first, smallest fix (after Lauren Tan) |
-| 8 | `scico-no-peeking-under-the-hood` | Test behavior, not implementation |
+| 3 | `rules-of-the-game` | The rulebook with you: testable business rules (BR), behaviors (BH) and quality bars (NF) |
+| 4 | `data-of-the-game` | Entities, constraints, indexes and safe migrations from the rulebook |
+| 5 | `architect` | Two shapes, one pick, signatures before code |
+| 6 | `tdd` | Bug-targeted tests: name the bug, red first, smallest fix (after Lauren Tan) |
+| 7 | `scico-no-peeking-under-the-hood` | Test behavior, not implementation |
+| 8 | `scico-do-it-works` | Prove it works on the real artifact, not a proxy, before saying done |
 | 9 | `fix-merge-conflicts` | Resolve by intent, hunt semantic conflicts, prove with tests |
 | 10 | `sharpen` | Make a task deeper, then rewrite the prompt |
 | 11 | `figure-it-out` | Make something work when no hint or documentation exists |
@@ -48,4 +48,3 @@ Credit: several skills are adapted from Lauren Tan's pstack. See [THIRD-PARTY-NO
 | 36 | `scico-review` | \* Rubric for the bug and security reviewer |
 | 37 | `scico-quality-review` | \* Rubric for the maintainability reviewer |
 | 38 | `gray-hunter` | \* Rubric for the comment hunter |
-| 39 | `consensus-protocol` | \* The blind voters' law |

@@ -26,7 +26,7 @@ Captain walks this list once, agrees the session's task list with you, and puts 
 | Shipping | who may commit, push, open and merge a pull request, and when |
 | Credentials | every secret or account a scico-agent will need |
 
-An item is closed when it is decided, out of scope, or assumed with your yes. A silent default does not count. Captain reads back what will be built, what will not, and what is assumed. You say go. Arbiter then checks the rules for gaps before it writes the tests; if it finds one, Captain asks you.
+An item is closed when it is decided, out of scope, or assumed with your yes. A silent default does not count. Captain reads back what will be built, what will not, and what is assumed. You say go. If a scico-agent finds a gap while building, Captain asks you.
 
 ## After the tests are written
 

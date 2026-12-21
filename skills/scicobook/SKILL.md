@@ -10,7 +10,7 @@ Specialized, fixed tasks for scico-agents, Captain's task executors. Captain nam
 
 | Task | Use for | Shape |
 |---|---|---|
-| `feature-slice` | build one slice to satisfy Arbiter's tests | steps |
+| `feature-slice` | build one slice and its tests | steps |
 | `bug-fix` | a defect with a known symptom | repro-first steps |
 | `hit-the-target` | reach a number: speed, size, score, coverage, bundle weight | measure loop |
 | `refactor` | change structure, keep behavior | guard-rail steps |

@@ -27,7 +27,7 @@ Caught earlier at: <the moment>      Cause class: <below>
 | unverified assumption | assumed the field was nullable |
 | missing guard | no test, type, lint or hook |
 | skill gap or wrong skill | a rule in a skill misled the agent |
-| process skipped | review, verify or the arena |
+| process skipped | review or verify |
 | environment | flaky tooling |
 
 "Tests failed" is a symptom, not a cause. Blameless and specific: name the decision point, not anyone's character.

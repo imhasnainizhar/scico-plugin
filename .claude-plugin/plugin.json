@@ -1,8 +1,8 @@
 {
   "name": "scico",
   "displayName": "Scico",
-  "version": "4.3.0",
-  "description": "A team of Claude agents with enforced TDD: Captain plans and talks to you, a neutral Arbiter writes the tests, scico-agents build from scicobook tasks, three reviewers read one shared diff. 40 lean skills, hooks that guard the test boundary, an opt-in two-reviewer consensus gate.",
+  "version": "5.0.0",
+  "description": "A team of Claude agents led by Captain: Captain plans and talks to you, scico-agents build from scicobook tasks with bug-targeted tests, three reviewers read one shared diff. Lean skills and a hook that keeps Captain a leader.",
   "author": {
     "name": "Hasnain Izhar"
   },

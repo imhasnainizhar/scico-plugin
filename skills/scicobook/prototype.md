@@ -13,7 +13,7 @@ ANSWER    yes / no / not like that, with the number or the screenshot
 - Cut corners freely inside the prototype folder: no tests, no polish.
 - Touch nothing outside it. No new dependency in the real project, no edit to a real file.
 - If the answer needs a product decision, stop with `SKIPPED:` and say which.
-- If it works, report **what to build for real** (the rule, the contract entry, the risk), not the prototype's code. Real code comes through `feature-slice` and the arena.
+- If it works, report **what to build for real** (the rule, the contract entry, the risk), not the prototype's code. Real code comes through `feature-slice`.
 - Delete the folder when the brief says so; otherwise leave it and list its path.
 
 Return at most 10 lines: the question, the answer, the evidence, the recommendation.
