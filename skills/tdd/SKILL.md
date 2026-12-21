@@ -18,7 +18,7 @@ A test exists because a specific bug could happen, or did. Make that bug executa
 
 ## Which tests are worth writing
 
-There is no minimum and no maximum. Ask of each test: *what real bug would this catch that no other test catches?* No answer, no test. Every test says so in its tag (`catches:`), and `gate` fails a tag that does not.
+There is no minimum and no maximum. Ask of each test: *what real bug would this catch that no other test catches?* No answer, no test. Every test names that bug.
 
 - **A bug fix** (a finding, a failing CI check, a user report): one regression test that fails before the fix and passes after. This always has a test, unless the next section applies.
 - **A rule** (`BR`, `BH`, `NF`): the realistic ways it could be broken, from the sweep below, each one a test only if it is cheap and no other test already catches it. A table-driven test covers several cases of one bug. A rule with no real bug risk can have no test; give it a `verify:` line instead.
@@ -59,17 +59,10 @@ A question the rules cannot answer ("what happens at exactly midnight?") is a **
 
 ## In a Scico cycle
 
-Arbiter writes the tests; scico-agents make them pass and write none of their own unless they fix a bug (then the same rule applies: one regression test, red first). Tag each test so `scico_arena.py coverage` can check it:
+The scico-agent building a slice writes that slice's tests, as pstack does: red first when the path is cheap, a closest real check (`verify:`) when it is not. No one seals or owns the tests; the rule is the truth. Name the bug in the test's name or a one-line comment (`// BR-04: a refund above the captured amount is accepted`). A `verify:` line names the check and why no test. Rust: assert on the returned `Result` or value, never `#[should_panic]`, which a `todo!()` stub passes. A case that changes what a rule promises is never tested on the spot: report it as `EDGE:` (`scico-agent` skill).
 
-```
-// rule: BR-04 catches: a refund above the captured amount is accepted
-// rule: BR-04 bug: F-12 catches: a second refund of the same amount goes through
-// rule: BR-05 verify: lint rule no-implicit-case-fold; no runtime path to test
-// behavior: BH-02 catches: …      // nfr: NF-01 catches: …
-```
+**A bug found in review or CI.** The `review-fix` scico-agent writes the one failing regression test, shows its failure, makes the smallest fix, then reruns that test and its neighbors. A finding that is not a bug (style, naming) gets no test.
 
-A `catches:` names the bug in 3 words or more. A `verify:` names the check and why no test. The full-suite check lists every `verify:` for the user to agree with. Rust: assert on the returned `Result` or value, never `#[should_panic]`, which a `todo!()` stub passes. A case that changes what a rule promises is never tested on the spot: a scico-agent reports it as `EDGE:` (`scico-agent` skill).
+Never change a test to match a wrong implementation, and never weaken an assertion unless the expected behavior truly changed and the reason is written down.
 
-**A bug found in review or CI.** Captain sends the finding to a fresh Arbiter, who writes the one failing regression test (`bug: <finding id>`) and shows its failure. Then a `review-fix` agent makes the smallest fix and reruns that test and its neighbors. A finding that is not a bug (style, naming) gets no test.
-
-Done when every test caught a named bug and was seen failing first, every rule has a test or a `verify:`, every sweep row that applies was used or reported as a gap, and the affected tests pass.
+Done when every test caught a named bug and was seen failing first (or says why not), every sweep row that applies was used or reported as a gap, and the affected tests pass.

@@ -9,9 +9,9 @@ Apply the accepted findings from the brief, as one batch.
 Rules for the table:
 1. Only findings the brief marks `accepted`. A rejected or undecided one is not yours.
 2. A `critical`/`bug` fix needs a failing repro first (`bug-fix` steps 1–5).
-3. A finding that says a test is wrong → `TEST-CHANGE`, never an edit.
+3. A `critical` or `bug` finding: write one failing regression test first (`tdd`), then fix. A finding that says an existing test is wrong: `TEST-CHANGE` in your report, do not edit it.
 4. A finding that exposes an uncovered case → `EDGE:`, no fix.
-5. Do all fixes, then run the affected tests once, then `scico_arena.py verify`.
+5. Do all fixes, then run the affected tests once.
 6. In `.scico/findings.md`, set each finding you fixed to `fixed` and put the verifying command in its `decided` cell. Change no other row.
 
 Report the table with the Verified column filled in.

@@ -1,6 +1,6 @@
 # feature
 
-A small, self-contained feature **that adds no business rule**: an internal tool, a CLI flag, an admin view, a feature toggle, plumbing. If it changes what a user sees or can do (a `BH`) or an `NF` bar, **stop**: report `EDGE: this is a BH` and let Captain run it through the arena (`feature-slice`).
+A small, self-contained feature **that adds no business rule**: an internal tool, a CLI flag, an admin view, a feature toggle, plumbing. If it changes what a user sees or can do (a `BH`) or an `NF` bar, **stop**: report `EDGE: this is a BH` and let Captain run it as a `feature-slice`.
 
 Steps:
 

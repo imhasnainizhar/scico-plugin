@@ -12,13 +12,13 @@ Each round, in this order. Wait between rounds with a bounded poll (`gh pr check
 
 | Look at | Healthy when | Otherwise |
 |---|---|---|
-| **CI checks** | every required check passes | read the failing log, find the cause. Flaky (one rerun passes) → note it. Real → fix inside your files, run the affected tests, push. A fix that needs a test changed → `TEST-CHANGE`, never an edit. A failure from the base or an outside system → `PR-ISSUE`, no fix |
+| **CI checks** | every required check passes | read the failing log, find the cause. Flaky (one rerun passes) → note it. Real → fix inside your files, run the affected tests, push. An existing test that is wrong → `TEST-CHANGE` in your report, never edit, weaken or skip it. A failure from the base or an outside system → `PR-ISSUE`, no fix |
 | **Review comments and threads** | no unresolved thread; no "changes requested" | a clear, sound request inside your files → fix, push, reply with the commit. A question → answer with evidence from the code. A request that changes what the product does, a rule or an owned-by-others file → `PR-ISSUE`, no change. Disagree → reply once with the reason and evidence, then `PR-ISSUE` |
 | **Mergeability** | no conflict with the base | `merge-sync` steps into the branch; never rebase or force-push a branch someone else has pulled |
 | **Description** | still matches the diff | update it when a fix changed what the PR does |
 
 Rules for every push:
-1. Run the affected tests and `scico_arena.py verify` first. Never force-push, never skip a hook, never touch a file you do not own.
+1. Run the affected tests first. Never force-push, never skip a hook, never touch a file you do not own.
 2. One commit per fix with a message saying what and why. Reply on the thread it answers; resolve a thread only after the fix is pushed or the question is answered.
 3. A fix that adds a feature or changes behavior is not pampering: `PR-ISSUE`.
 
