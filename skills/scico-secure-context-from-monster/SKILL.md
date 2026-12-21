@@ -8,7 +8,7 @@ user-invocable: false
 
 Context bloat (raw logs, whole files, pasted payloads) makes reasoning worse and compaction lossy. Two jobs: **never lose what the user said**, and **keep the main thread to decisions**.
 
-The ledger (`.scico/rules.md`: what the user said, verbatim, before every reply) is defined in `scico-mode`.
+The ledger (`docs/ledger.md`: what the user said, verbatim, before every reply) is defined in `scico-mode`.
 
 ## 1. Keep the main thread lean
 
@@ -18,14 +18,14 @@ The ledger (`.scico/rules.md`: what the user said, verbatim, before every reply)
 | agent summaries (≤ ~30 lines) | search sweeps (`explorer`) |
 | failing test names, the first error | test runs and their output (`run-checks`), dependency source, lockfiles, generated files |
 
-- **Pointers over payloads:** `path:line`, commands, IDs; never paste a file a worker can read.
+- **Pointers over payloads:** `path:line`, commands, links; never paste a file a worker can read.
 - **Read narrow:** search, then excerpts; a whole file only to edit or reason over all of it. Cap output (`| head -50`, `--stat`); read logs from the **first** error.
 - **Fresh agents always.** Confirm an abandoned agent stopped.
 - A report is a claim; check it against the diff or output.
 
 ## 2. Checkpoint, then compact
 
-At a sustainable state (a step done, tests green or a known RED list, nothing half-edited, no agent running) write `.scico/state.md` (overwrite, under ~40 lines of pointers, no secrets): goal, step and rule statuses, done, next 1–3 steps, decisions pointers (`docs/…`, ledger range), open ⚑. Let compaction happen at that boundary; never with half-edits or a running agent. A hook restores `state.md`, the ledger and `docs/index.md` afterwards; the PreCompact snapshot is only a backup of facts.
+At a sustainable state (a step done, tests green or a known RED list, nothing half-edited, no agent running) write `docs/session/state.md` (overwrite, under ~40 lines of pointers, no secrets): goal, step and rule statuses, done, next 1–3 steps, pointers to the architecture docs and ledger rows, open ⚑. Let compaction happen at that boundary; never with half-edits or a running agent. A hook restores `state.md`, the ledger and `docs/index.md` afterwards; the PreCompact snapshot is only a backup of facts.
 
 ## 3. Secrets and untrusted text
 
@@ -40,31 +40,28 @@ The layers and the one-way reference rule are in `scico-mode`. Technical writing
 docs/
   index.md                 map: path | holds | rev | read it when (kept by hand)
   architecture/
-    data-model.md          E-xx
-    interface-contract.md  IF-xx
-    benchmarks.md          P-xx
-  decisions/
-    D-<n>-<slug>.md        one decision per file: Status, Rules, the options rejected
-    index.md               map: D-n | title | status (kept by hand)
+    data-model.md          entities
+    interface-contract.md  signatures and error types
+    benchmarks.md          measured numbers
   design-system/
     MASTER.md              profile, dials, tokens, motion language, rules
     pages/<page>.md        one page or area: overrides, states, the artifact or draft it was chosen from
     components/<name>.md   shared component specs
     tokens.css | tokens.json   export written by scico-design, never by hand
   rules/                   ONLY when the business rules have no other home (see below)
-    <area>.md              BR-xx, BH-xx, NF-xx
+    <area>.md              one area's rules, one per line
     access.md              permission matrix, once there are two roles
     glossary.md            one definition per domain term
-    scope-and-constraints.md  in and out of scope, stack, deadlines (S-xx)
-    open-questions.md      what blocks a rule, the proposed default (Q-xx)
+    scope-and-constraints.md  in and out of scope, stack, deadlines
+    open-questions.md      what blocks a rule, the proposed default
   <wiki pages>             guides, runbooks, incidents: the engineering wiki
 ```
 
-**Business rules live outside the repo when they can:** Google Docs, Notion or wherever the product owners work. Captain asks once in TALK. External: the ledger row's `lives in` holds the link, the ledger carries the rule's words, and `docs/rules/` is not created. No other home (a new product, a vibe-coded start, a SaaS startup): `docs/rules/` holds them. When the product is itself technical and `docs/` is published as its docs, keep `docs/rules/` out of the published site, or keep the rules elsewhere.
+**Business rules live outside the repo when they can:** Google Docs, Notion or wherever the product owners work. Captain asks once in TALK. External: the ledger row's `lives in` holds the link, the ledger carries the rule's words, and `rules/` is not created. No other home (a new product, a vibe-coded start, a SaaS startup): `rules/` holds them. When the product is itself technical and `docs/` is published as its docs, keep `rules/` out of the published site, or keep the rules elsewhere.
 
-- Create a file only when its first row exists. IDs are stable and never reused; a replaced row is struck (`~~BR-05~~ replaced by BR-12`).
+- Create a file only when its first row exists. A replaced rule is struck and points to the one that replaced it.
 - Every hand-written file starts `Rev: n | Updated: <date>`; bump `rev` in the file and in `index.md` on each change.
-- The formats of each layer are in `technical-writing` (`references/project-docs.md`) and, for the design system, `scico-design` (`references/design-system.md`).
+- The formats of each layer are in `technical-writing` and, for the design system, `scico-design` (`references/design-system.md`).
 - No hook checks these files. Captain keeps each `index.md` current by hand in the same step as the write, and the reviewers flag a rule in the wrong layer.
 
 ## 5. Agent rules: `.claude/rules/` or `.agent/rules/`

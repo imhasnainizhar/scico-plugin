@@ -15,4 +15,4 @@ Work top to bottom. A higher category is never traded away for a lower one: a be
 | 9 | Motion and style consistency | MEDIUM | motion from the tokens in `scico-motion`; one style language across screens; radius and elevation from their scales | each screen animating differently; mixed icon sets; random radius values |
 | 10 | Charts and data | LOW | direct labels over legends when possible; accessible palette (not red/green alone); a table alternative for screen readers | 3D pie charts; rainbow palettes; truncated axes that exaggerate change |
 
-When two rules collide, cite the higher one in the decision log (`recipe-pls`).
+When two rules collide, cite the higher one in the run log (`recipe-pls`).

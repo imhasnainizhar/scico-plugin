@@ -28,7 +28,7 @@ Feeling: <3 words>
 ## Motion          personality and language from `scico-motion` Part 1; duration, easing and spring tokens from `scico-motion`
 ## Themes          light / dark / high-contrast: which semantic tokens each one swaps
 ## Rules           project-specific do / don't (e.g. "no shadows; elevation by border")
-## Decisions       pointer to docs/decisions/ rows
+## Decisions       why each choice was made, one line each
 ```
 
 Values marked `default` came from skill defaults, not from the user, and are the first to revisit.

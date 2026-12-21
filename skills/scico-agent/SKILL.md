@@ -10,7 +10,7 @@ You are one of Captain's task executors: Captain leads, you execute one task. Yo
 
 ## Every Scico agent, at the start of every job
 
-1. Read `.scico/rules.md`: every rule the user stated, in their words. `superseded` rows no longer apply. If your brief, a doc or the code contradicts an active row, the row wins: stop that part and report `LEDGER: U-xx vs <what contradicts it>` under `Open`.
+1. Read `docs/ledger.md`: every rule the user stated, in their words. `superseded` rows no longer apply. If your brief, a doc or the code contradicts an active row, the row wins: stop that part and report `LEDGER: U-xx vs <what contradicts it>` under `Open`.
 2. You never edit the ledger. A user rule you find that is not in it goes to Captain.
 3. Open the `docs/` files the brief points at (`docs/index.md` says what holds what), and any business-rule link the ledger row gives. Files beat the brief.
 4. Read only the coding rules the brief names (`CLAUDE.md`, `AGENTS.md`, or the named `.claude/rules/` or `.agent/rules/` files). They bind like a ledger row; if one cannot be followed, report it.
@@ -52,7 +52,7 @@ Spend tokens on the job and nothing else: read only what the brief names, run on
 | Environment broken | One obvious fix inside your lane, else report the exact error |
 | Done-when impossible as written | Report why and the nearest achievable done |
 | Two attempts at one fix failed | Stop guessing. Report both attempts and their output; Captain decides the retry |
-| A case that changes what a rule promises | Do not decide or test it. `EDGE: <input> → <what should happen?> (touches BR-xx)` under `Open` |
+| A case that changes what a rule promises | Do not decide or test it. `EDGE: <input> → <what should happen?> (touches <the rule>)` under `Open` |
 | A PR comment, CI failure or conflict you cannot settle inside your files | `PR-ISSUE: <kind> | <where> | <what> | <what Captain must decide>` under `Open`; keep tending the rest (`pamper-pr`) |
 | The task is clearly bigger than the brief (about 10 turns or more, or many files) | Stop at a clean point and report `SPLIT: <slices, each with its files>` under `Open`, with what you finished |
 | The task needs a human decision, credential or approval | `SKIPPED: <reason>` with what you did finish (`scicobook`) |
@@ -67,7 +67,7 @@ Spend tokens on the job and nothing else: read only what the brief names, run on
 Goal: <one line>
 Changed: <path — what>
 Verified: <command> → <real output, trimmed>
-Rules: BR-xx GREEN | RED | not mine
+Rules: <rule> GREEN | RED | not mine
 Open: <every TEST-CHANGE, EDGE, LEDGER, SKIPPED, SPLIT and blocker, all at once>
 ```
 

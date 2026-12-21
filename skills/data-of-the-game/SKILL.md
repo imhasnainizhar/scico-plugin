@@ -5,7 +5,7 @@ description: Model the data for the rulebook: entities, relations, constraints, 
 
 # Data of the game
 
-The board and the pieces. Start from the rulebook (`rules-of-the-game`), never from tables: **the schema is where a rule becomes impossible to break.** Output goes to `docs/architecture/data-model.md`, which is implementation, not a rule: it cites the rule IDs each entity and constraint serves and never restates a rule. Tables and columns belong here and never in `docs/rules/`. Layout and checks: `technical-writing/references/project-docs.md`.
+The board and the pieces. Start from the rulebook (`rules-of-the-game`), never from tables: **the schema is where a rule becomes impossible to break.** Output goes to `docs/architecture/data-model.md`, which is implementation, not a rule: it names the rule each entity and constraint serves and never restates it. Tables and columns belong here and never in `rules/`. Layout and checks: `technical-writing`.
 
 ## Walk the rulebook
 
@@ -23,7 +23,7 @@ The board and the pieces. Start from the rulebook (`rules-of-the-game`), never f
 |---|---|
 | Money | integer minor units plus a currency column, or `DECIMAL(p,s)`; never floats |
 | Time | UTC `timestamptz`; keep the user's zone separately when a rule depends on local time; a date with no time is `date` |
-| IDs | opaque at the boundary (UUIDv7 or ULID); never sequential where enumeration is a risk |
+| Public identifiers | opaque at the boundary (UUIDv7 or ULID); never sequential where enumeration is a risk |
 | Soft delete | only when a rule needs recovery or audit; every unique index then needs a partial index |
 | Multi-tenant | tenant ID on every owned table, in every unique index and every query; consider row-level security |
 | History | an append-only event table or temporal columns when a rule needs history |
@@ -49,4 +49,4 @@ Every step is reversible. Never rename or drop a column in the release that stop
 | An outside system owns the truth | Store a reference and a sync time; never treat the copy as the source |
 | No database yet | Model it anyway; choose storage after the access patterns |
 
-Deliver: an entity table (entity, fields, constraints, rule IDs enforced), the ER diagram, the top queries with their indexes, the migration steps, and the list of rules enforced outside the database.
+Deliver: an entity table (entity, fields, constraints, rules enforced), the ER diagram, the top queries with their indexes, the migration steps, and the list of rules enforced outside the database.

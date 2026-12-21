@@ -14,6 +14,6 @@ The brief names the subject (libraries, approaches, a build, a service) and the 
 | | value | value | command |
 
 5. Add a **recommendation with its price**: what the winner costs or loses.
-6. Work in `.scico/evaluations/<name>/`. Touch no project file.
+6. Work in `docs/session/evaluations/<name>/`. Touch no project file.
 
 Return at most 12 lines: the scorecard totals, the recommendation, anything unmeasurable, the file path.

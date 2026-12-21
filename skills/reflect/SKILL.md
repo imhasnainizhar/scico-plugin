@@ -5,7 +5,7 @@ description: Look back on finished or failed work, find root causes and propose 
 
 # Reflect
 
-The goal is fewer repeated mistakes, enforced by structure, not an essay. Reconstruct from the transcript, the decision log, git history and test runs, never from memory. Three solid lessons beat ten generic ones.
+The goal is fewer repeated mistakes, enforced by structure, not an essay. Reconstruct from the transcript, the architecture docs and the run log, git history and test runs, never from memory. Three solid lessons beat ten generic ones.
 
 ## 1. Rebuild the run
 

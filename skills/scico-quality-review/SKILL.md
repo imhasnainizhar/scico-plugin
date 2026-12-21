@@ -23,6 +23,7 @@ Not "does it work" (that is `scico-review`) but "will the next person change thi
 | **State and data** | shared mutable state with no owner; derived data stored instead of computed; stringly-typed values | name an owner; compute it; an enum |
 | **AI slop** | defensive checks on trusted paths; swallowed errors; `any` or casts only to dodge the checker; nesting early returns would flatten; single-use wrappers; unused options; dead code; debug leftovers; drift from the file's style | delete or flatten; behavior stays |
 | **Tests** | a test whose name or comment for the bug is vague ("it works"), or names a bug another test already catches; a test of a mock, a constant or the code's own shape | name the real bug, or delete the test |
+| **Docs** | a `docs/decisions/` folder or a separate decision file; an architecture file that cites no rule; a rule area file over 300 lines; a changed `docs/` file whose `index.md` row was not updated | add the missing line, split by area, update the index |
 | **Coding rules** | the project's lint and conventions; `typescript-bestie` and `rust-bestie` only when those languages are in the diff | follow them |
 
 ## Cases

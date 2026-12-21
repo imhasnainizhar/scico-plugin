@@ -60,7 +60,7 @@ If the user starts typing their design requests in chat instead, accept them: ap
 
 1. Run `pre-delivery-checklist.md` against the final state and the preview at all three widths. Report `passed` or the failing items.
 2. Hand the final token set to `scico-design` (tokens) to write or update `MASTER.md` (never overwrite it without asking).
-3. Link the studio and the final round in the decision log (`recipe-pls`).
+3. Link the studio and the final round in the run log (`recipe-pls`).
 4. Build with `design-to-code`, using exactly the saved values.
 
 ## Edge cases

@@ -12,6 +12,6 @@ Rules for the table:
 3. A `critical` or `bug` finding: write one failing regression test first (`tdd`), then fix. A finding that says an existing test is wrong: `TEST-CHANGE` in your report, do not edit it.
 4. A finding that exposes an uncovered case → `EDGE:`, no fix.
 5. Do all fixes, then run the affected tests once.
-6. In `.scico/findings.md`, set each finding you fixed to `fixed` and put the verifying command in its `decided` cell. Change no other row.
+6. In `docs/session/findings.md`, set each finding you fixed to `fixed` and put the verifying command in its `decided` cell. Change no other row.
 
 Report the table with the Verified column filled in.

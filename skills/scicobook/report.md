@@ -1,10 +1,10 @@
 # report
 
-Draft the final result so Captain relays it instead of writing it. Read-only except `.scico/result.md`.
+Draft the final result so Captain relays it instead of writing it. Read-only except `docs/session/result.md`.
 
-Read: `.scico/state.md`, `.scico/findings.md`, the decision log (`docs/decisions/`), the last full-suite output the brief pastes or names, and `git log` for the branch.
+Read: `docs/session/state.md`, `docs/session/findings.md`, the run log (`docs/session/recipe.md`) and `docs/architecture/`, the last full-suite output the brief pastes or names, and `git log` for the branch.
 
-Write `.scico/result.md` in exactly these sections, each short:
+Write `docs/session/result.md` in exactly these sections, each short:
 
 | Section | Contents |
 |---|---|
