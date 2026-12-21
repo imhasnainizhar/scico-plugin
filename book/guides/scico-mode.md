@@ -128,7 +128,7 @@ R-ci-01  `pnpm lint && pnpm test` must pass before any commit.   enforced by: CI
 
 ## How tests are kept honest
 
-Scico copies Lauren Tan's pstack here: no sealing, no test owner, no hook watching test files. The scico-agent that builds a slice writes its tests, and the rule text is the truth, never the code.
+Scico copies Lauren Tan's pstack here. The scico-agent that builds a slice writes its tests, and the rule text is the truth, never the code.
 
 * **Bug-targeted.** A test exists only if it names a real bug that no other test catches. Red first when the path is cheap; otherwise the closest real check, with a line saying why there is no test.
 * **Behavior, not implementation.** Break the behavior and the test fails; change the internals and it still passes.

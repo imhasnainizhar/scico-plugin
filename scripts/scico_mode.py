@@ -23,7 +23,7 @@ import time
 MODE_FILE = os.path.join(".scico", "mode.json")
 LEDGER_FILE = os.path.join(".scico", "rules.md")
 LEDGER_LINES = 200
-INDEX_FILE = os.path.join("scico", "index.md")
+INDEX_FILE = os.path.join("docs", "index.md")
 INDEX_LINES = 40
 STALE_SECONDS = 30 * 24 * 3600
 SCRIPT_WORD = re.compile(r"scico_mode(\.py)?$")

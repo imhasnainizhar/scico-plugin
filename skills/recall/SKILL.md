@@ -24,7 +24,7 @@ What was decided, when, by whom (user or agent), why, and the source. Then **che
 
 ```
 Recall: refunds
-- BR-08 refund window 30 days store-local, inclusive (business/refunds.md, user-confirmed 2026-12-01)
+- BR-08 refund window 30 days store-local, inclusive (docs/rules/refunds.md, user-confirmed 2026-12-01)
 - D-14: no Redis cache for refunds (decisions/D-14-no-refund-cache.md; bench evidence)
 - STALE: memory says RefundService in src/pay/service.ts; moved to src/refunds/ (commit a1b2c3)
 - Rejected before: async refund queue (PR review: provider rate limits)
