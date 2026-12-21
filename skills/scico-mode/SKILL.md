@@ -133,7 +133,7 @@ Kinds: `business` (promoted to `BR`/`BH`/`NF`, status `promoted BR-xx`), `workin
 | Place | Holds | Writer |
 |---|---|---|
 | `.scico/rules.md` | ledger | Captain (the hook creates it) |
-| `docs/` | technical truth, filed when decided (layout below) | Captain; `design-system/` by an agent after the user's yes |
+| `docs/` | technical truth, filed when decided (table below) | Captain; `design-system/` by an agent after the user's yes |
 | `docs/rules/` | business rules, only when they have no other home | Captain |
 | `CLAUDE.md`, `AGENTS.md` | short generic instructions, root | the user; never edited by Scico |
 | `.claude/rules/`, `.agent/rules/` | how agents write code here: one topic per file, loaded as the job needs | Captain, with the user's yes |
@@ -145,7 +145,7 @@ Kinds: `business` (promoted to `BR`/`BH`/`NF`, status `promoted BR-xx`), `workin
 | `.scico/result.md` | final result draft | `report` agent |
 | `.scico/mode.json` | mode memory | hooks |
 
-### Project docs layout
+### Where project docs live
 
 Technical decisions live in `docs/`, one category per file, written when decided. `docs/` is also the engineering wiki (guides, runbooks, incidents); for a technical product it doubles as the product docs. Briefs point at files, never retell them.
 

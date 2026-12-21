@@ -1,6 +1,6 @@
 # Project docs: where each kind of writing lives
 
-The layers, the folder layout and the one-way reference rule are defined once in `scico-mode`. This file holds only how each layer is written.
+The layers, the folders and the one-way reference rule are defined once in `scico-mode`. This file holds only how each layer is written.
 
 ## Business rules
 
@@ -35,4 +35,4 @@ Context, the choice, the alternatives rejected and why. Short.
 
 ## Writing all of it
 
-Every file in this layout follows the rest of `technical-writing`: one instruction per sentence, one name per thing, no filler. Run `say-it-plain` before a person reads it.
+Every file here follows the rest of `technical-writing`: one instruction per sentence, one name per thing, no filler. Run `say-it-plain` before a person reads it.
