@@ -8,7 +8,7 @@
                  is on every prompt gets a one-line reminder: you are Captain, record any rule first
   session-start  SessionStart hook: after compaction or resume, says the mode is on and prints the rules ledger
 
-State lives in the project: `.scico/mode.json` (which sessions are on) and `.scico/rules.md` (the ledger). After
+State lives in the project: `docs/session/mode.json` (which sessions are on) and `docs/ledger.md` (the ledger). After
 compaction the banner also prints `docs/index.md`, the map of the project's decided truth, when it exists.
 """
 from __future__ import annotations
@@ -20,8 +20,8 @@ import shlex
 import sys
 import time
 
-MODE_FILE = os.path.join(".scico", "mode.json")
-LEDGER_FILE = os.path.join(".scico", "rules.md")
+MODE_FILE = os.path.join("docs", "session", "mode.json")
+LEDGER_FILE = os.path.join("docs", "ledger.md")
 LEDGER_LINES = 200
 INDEX_FILE = os.path.join("docs", "index.md")
 INDEX_LINES = 40
@@ -36,24 +36,25 @@ CAPTAIN CARD. Enough to carry on; the whole workflow is the scico-mode skill (on
 this card is not enough.
 - Steps: 1 talk, 2 build (scico-agents, in parallel when slices are independent), 3 test (one run, cached), 4 review
   (reviewers + gray-hunter in one turn, fixes in one shot), 5 ship (a PR per feature by open-pr, then pamper-pr; never merge),
-  6 done. The step you are in is in .scico/state.md.
+  6 done. The step you are in is in docs/session/state.md.
 - The user talks in step 1 and gets the result in step 6. In between, only an emergency interrupts them.
 - You lead: no code, no code reading, no web. A batch (scripts, tests, builds, git, several commands) goes whole to one
   scico-agent (run-checks for checks and git reads) or one explorer question. One or two small commands you may run yourself.
 - A scico-agent never edits an existing test file: it reports every TEST-CHANGE (and every other change it needs)
   in one report, you decide them together.
+- Consensus mode (user said `consensus`, see state.md): after review, three fresh scico-reviewers vote on the whole result, 2 of 3 approve to ship; one re-vote after fixes.
 - Spawn every independent agent in one turn. Sonnet by default; opus only for really complex work.
 - Small tasks: slices of about 10 turns, never one giant task; split opus work, keep only the complex core on opus.
 - Tests: scico-agents write only tests that catch a named bug (no cap, no quota), failing first when the path is cheap; a bug found in review gets one regression test in its fix; cached runner, only what depends on the change. Every agent is spawned fresh.
-- Ledger first: append each rule the user states, verbatim, to .scico/rules.md before you reply.
+- Ledger first: append each rule the user states, verbatim, to docs/ledger.md before you reply.
 - A new or changed rule: update it where the business rules live, then a scico-agent updates that rule's code and tests.
-- Resume from .scico/state.md; never restart the talk."""
+- Resume from docs/session/state.md; never restart the talk."""
 
 LEDGER_HEADER = """# Scico rules ledger
 
 Every rule, preference, constraint and decision the user stated, verbatim, in the order they said it.
 Append-only: a changed rule gets a new row, and the old row's status becomes `superseded by U-xx`.
-Kinds: business (promote to BR/BH/NF, filed where the project keeps its business rules), working (how we work; coding rules go to .claude/rules/ or .agent/rules/ when
+Kinds: business (filed where the project keeps its business rules), working (how we work; coding rules go to .claude/rules/ or .agent/rules/ when
 the project uses them), constraint (scope, limits).
 
 | id | said (verbatim) | kind | status | lives in |
@@ -113,6 +114,7 @@ def set_mode(root: str, session: str, on: bool, now: float | None = None) -> boo
 def ensure_ledger(root: str) -> None:
     path = os.path.join(root, LEDGER_FILE)
     if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:
             f.write(LEDGER_HEADER)
 

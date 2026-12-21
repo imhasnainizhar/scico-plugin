@@ -1,5 +1,4 @@
-evals/results/
-.scico/
+docs/session/
 __pycache__/
 *.pyc
 *.plugin

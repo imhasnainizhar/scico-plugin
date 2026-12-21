@@ -69,16 +69,16 @@ class ModeMemory(unittest.TestCase):
         sm.set_mode(self.root, "s1", True)
         out = sm.session_start({"session_id": "s1", "source": "compact"}, self.root)
         self.assertNotIn("decided truth", out)
-        os.makedirs(os.path.join(self.root, "docs"))
+        os.makedirs(os.path.join(self.root, "docs"), exist_ok=True)
         with open(os.path.join(self.root, sm.INDEX_FILE), "w") as f:
-            f.write("# Docs index\n| rules/members.md | BR-01..BR-07 | 7 |\n")
+            f.write("# Docs index\n| rules/members.md | invites, roles | 7 |\n")
         out = sm.session_start({"session_id": "s1", "source": "compact"}, self.root)
         self.assertIn("decided truth", out)
-        self.assertIn("BR-01..BR-07", out)
+        self.assertIn("invites, roles", out)
 
     def test_a_long_docs_index_is_capped(self):
         sm.set_mode(self.root, "s1", True)
-        os.makedirs(os.path.join(self.root, "docs"))
+        os.makedirs(os.path.join(self.root, "docs"), exist_ok=True)
         with open(os.path.join(self.root, sm.INDEX_FILE), "w") as f:
             f.write("\n".join(f"| row {i} |" for i in range(sm.INDEX_LINES + 30)))
         out = sm.session_start({"session_id": "s1", "source": "compact"}, self.root)
@@ -88,8 +88,8 @@ class ModeMemory(unittest.TestCase):
     def test_superseded_rows_are_not_restored_but_counted(self):
         sm.watch(bash(f"{SCRIPT} on"), self.root)
         self.add_rule("| U-01 | \"30-day trial\" | business | superseded by U-02 | - |")
-        self.add_rule("| U-02 | \"trials are 14 days\" | business | active | BR-12 |")
-        self.add_rule("| U-03 | \"use pnpm\" | working | promoted BR-13 | - |")
+        self.add_rule("| U-02 | \"trials are 14 days\" | business | active | rules/trials.md |")
+        self.add_rule("| U-03 | \"use pnpm\" | working | promoted | - |")
         out = sm.session_start({"session_id": "s1", "source": "compact"}, self.root)
         self.assertNotIn("30-day trial", out)
         self.assertIn("trials are 14 days", out)
@@ -122,13 +122,13 @@ class ModeMemory(unittest.TestCase):
         self.assertNotIn("ancient", sm.load(self.root)["sessions"])
 
     def test_an_existing_ledger_is_never_overwritten(self):
-        os.makedirs(os.path.join(self.root, ".scico"))
+        os.makedirs(os.path.join(self.root, "docs", "session"), exist_ok=True)
         self.add_rule("| U-01 | \"keep me\" | working | active | - |")
         sm.watch(bash(f"{SCRIPT} on"), self.root)
         self.assertIn("keep me", sm.ledger(self.root))
 
     def test_a_corrupt_mode_file_reads_as_off(self):
-        os.makedirs(os.path.join(self.root, ".scico"))
+        os.makedirs(os.path.join(self.root, "docs", "session"), exist_ok=True)
         with open(os.path.join(self.root, sm.MODE_FILE), "w") as f:
             f.write("{not json")
         self.assertFalse(sm.is_on(self.root, "s1"))
