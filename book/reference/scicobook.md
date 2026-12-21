@@ -34,7 +34,7 @@ The scico-agent reads that one job's file and nothing else from the ScicoBook fo
 
 | Job | Use it for | What the scico-agent does |
 |---|---|---|
-| `feature-slice` | build one slice to satisfy Arbiter's tests | confirms the tests fail for the right reason, builds one rule at a time, runs only those tests |
+| `feature-slice` | build one slice and its tests | writes bug-targeted tests (red first when cheap), builds one rule at a time, runs only those tests |
 | `feature` | a small feature that adds no business rule | sketches the shape, builds it, adds at most two tests; stops if it turns out to change what a user sees |
 | `bug-fix` | a defect with a known symptom | reproduces first, finds the cause, fixes it, shows the repro fail before and pass after |
 | `refactor` | change structure, keep behavior | one move at a time, tests green before and after each, no test edited |
@@ -50,7 +50,7 @@ The scico-agent reads that one job's file and nothing else from the ScicoBook fo
 | `forensics` | what happened and who or what caused it | an evidence table where every row cites a source; writes the timeline to a file |
 | `prototype` | answer one question | a throwaway spike with a time box, kept out of the real code, reports what to build for real |
 | `design-review` | check the built UI against the chosen design | runs the app, compares each screen and animation with `scico/design-system/`, scores each screen, runs the design checklist; changes no code |
-| `run-checks` | run tests, the full suite, coverage or the review diff | runs only the commands named, fixes nothing, returns pass/fail and the first errors in 10 lines |
+| `run-checks` | run tests, the full suite or the review diff | runs only the commands named, fixes nothing, returns pass/fail and the first errors in 10 lines |
 | `open-pr` | turn one finished feature into a pull request | a branch with only its files, small commits, a check that the branch passes alone, a why-first description, then push and PR; never merges |
 | `pamper-pr` | look after an open pull request | stays on the PR: reads CI failures and review comments, fixes what is sound inside its files, merges the base in on conflict, replies on threads; stops when healthy, blocked or closed and reports what it could not settle |
 | `planning` | turn an approved goal into a plan | slices, order, risks and open questions, written to `.scico/plan.md` |

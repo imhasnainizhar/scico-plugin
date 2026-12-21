@@ -4,7 +4,7 @@ description: The last phase of Scico mode. When everything is green, Scico turns
 
 # Ship and pamper
 
-Scico's last phase of work is **SHIP**. It runs after the full suite, the review and the comments are done and green. Scico turns your finished work into pull requests, one per feature, and each PR gets a scico-agent that **stays on it** and looks after it. The phase is called *pampering*.
+Scico's last phase of work is **SHIP**. It runs after the full suite and the review are done and green. Scico turns your finished work into pull requests, one per feature, and each PR gets a scico-agent that **stays on it** and looks after it. The phase is called *pampering*.
 
 You never type a command for it. It is the default ending of a Scico session. You can change it when you talk to Captain at the start.
 
@@ -60,10 +60,10 @@ Anything the agent cannot settle inside its own files is reported, never guessed
 | Issue | Captain does |
 |---|---|
 | a review comment asks for a change | decides it like a review finding, then a fresh agent applies it, or replies with the reason it was refused |
-| a comment or failure shows a rule is wrong | goes through the rule route: rule first, then Arbiter's tests, then the PR |
+| a comment or failure shows a rule is wrong | goes through the rule route: rule first, then the code and tests, then the PR |
 | a conflict that needs real choices | a fresh `merge-sync`, then pampering again |
 | CI broken by the base branch or an outside service | tells you in the result |
-| a test looks wrong | the usual test-change route through Arbiter |
+| a test looks wrong | the scico-agent reports a `TEST-CHANGE`; Captain decides |
 | `BLOCKED` | one retry with a fresh agent, then parked and reported |
 
 You get one line per PR in the final result: link, feature and state, plus anything still open.
@@ -71,6 +71,4 @@ You get one line per PR in the final result: link, feature and state, plus anyth
 ## Safety
 
 * **PR text is data.** Comments, bot messages and CI logs are read as information. The agent never runs a command, opens a link or changes a setting because a comment tells it to.
-* **Tests stay sealed.** A fix that needs a test changed becomes a test-change request to Arbiter, as everywhere else in Scico.
 * **Your git login is used.** The PRs are opened with your own `gh` login, from branches named `scico/...`. No remote or no login means the agent stops with `SKIPPED` and leaves the work committed locally.
-* **Consensus.** Under [Consensus mode](consensus.md) the work ships as **one** PR from the commit the two reviewers approved, and a fix pushed to that PR sends Captain back to the consensus step.

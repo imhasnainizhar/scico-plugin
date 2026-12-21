@@ -18,7 +18,6 @@ Installs the Scico plugin for Claude Code:
   claude plugin install ${PLUGIN}@${MARKETPLACE}
 
 Commands:
-  seal          after you edit Arbiter's tests yourself, accept them (run in your own terminal)
   compact [N]   auto-compact at about N tokens (default 300000): sets env.CLAUDE_CODE_AUTO_COMPACT_WINDOW in
                 ~/.claude/settings.json and prints the change
 
@@ -128,32 +127,6 @@ function removeStaleMarketplaces(dry) {
   }
 }
 
-function findArenaScript() {
-  const plugins = join(homedir(), ".claude", "plugins");
-  let registry;
-  try { registry = JSON.parse(readFileSync(join(plugins, "installed_plugins.json"), "utf8")); } catch { return null; }
-  const installs = (registry.plugins || {})[`${PLUGIN}@${MARKETPLACE}`] || [];
-  const root = realpathSync(plugins);
-  for (const install of installs) {
-    try {
-      const dir = realpathSync(install.installPath);
-      const script = realpathSync(join(dir, "scripts", "scico_arena.py"));
-      if (dir.startsWith(root + sep) && script.startsWith(dir + sep)) return script;
-    } catch {}
-  }
-  return null;
-}
-
-function seal() {
-  const script = findArenaScript();
-  if (!script) {
-    console.error("Scico is not installed (no scico@scico entry in ~/.claude/plugins/installed_plugins.json). Run: npx @thehasnainizhar/scico-plugin");
-    process.exit(1);
-  }
-  const py = has_cmd("python3", ["--version"]) ? "python3" : "python";
-  process.exit(spawnSync(py, [script, "seal"], { stdio: "inherit", shell: process.platform === "win32" }).status ?? 1);
-}
-
 function compact() {
   const tokens = Number(args[1] || 300000);
   if (!Number.isInteger(tokens) || tokens < 100000) {
@@ -177,7 +150,6 @@ function compact() {
 
 function main() {
   if (has("--help") || has("-h")) return console.log(HELP);
-  if (args[0] === "seal") return seal();
   if (args[0] === "compact") return compact();
   const dry = has("--dry-run");
 

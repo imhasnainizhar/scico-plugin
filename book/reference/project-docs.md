@@ -18,11 +18,10 @@ References run one way. The design system, implementation and decisions cite rul
 ```
 scico/
   index.md  glossary.md  scope-and-constraints.md  open-questions.md
-  business/        members.md, billing.md ...   access.md (who can do what)   index.md (generated)
+  business/        members.md, billing.md ...   access.md (who can do what)   index.md
   design-system/   MASTER.md (tokens, motion)   pages/<page>.md   components/<name>.md   tokens.css
   implementation/  data-model.md, interface-contract.md, benchmarks.md
-  decisions/       D-29-roles-per-workspace.md ...                             index.md (generated)
-  trace.md         generated: each rule and the tests that cover it
+  decisions/       D-29-roles-per-workspace.md ...                             index.md
 ```
 
 Each page file in `design-system/pages/` names the artifact or draft the design was chosen from, so the built screen can be checked against it.
@@ -50,43 +49,6 @@ Context, the choice, the alternatives rejected and why.
 
 `Status` is `active` or `superseded by D-<n>`. A reversed decision is a new file. The old one stays and points forward.
 
-## The script
+## Keeping the layers clean
 
-`scripts/scico_docs.py` writes the generated files and checks the layers. In Scico a hook runs it after every write under `scico/`.
-
-```
-python3 scripts/scico_docs.py all     write business/index.md, decisions/index.md and trace.md, then check
-python3 scripts/scico_docs.py check   check only; exits 1 on any problem
-```
-
-The check fails on:
-
-* a technical word in a business rule
-* a business file that points at implementation or a decision
-* a duplicate rule ID
-* an area file over 300 lines
-* an access matrix cell with no rule
-* an implementation file that cites no rule
-* a decision without `Status:` or `Rules:`
-* a citation of an unknown or retired rule
-* a generated file that is stale
-
-`scico_arena.py gate` runs the same check and reports it as `docs:` lines.
-
-### `.scico/docs.json`
-
-```
-{
-  "allow": ["table"],
-  "ban": ["graphql"]
-}
-```
-
-* `allow` lists domain words that look technical in your product, such as a restaurant "table".
-* `ban` adds words to the list.
-
-If your product is itself technical (a web framework, a dev tool), Captain adds its domain words to `allow` during the talk.
-
-## The trace
-
-`trace.md` lists every rule with its status, area file, test files, test kinds and a gap column. A rule with no tagged test is a gap; a CI check or lint rule never counts as a rule's test. Nobody edits the trace. A script builds it from the test tags.
+Nothing checks these by script now; the reviewers do. They flag a technical word in a business rule, a business file that points at implementation or a decision, a duplicate rule ID, an area file over 300 lines, an implementation file that cites no rule, a decision without `Status:` or `Rules:`, and a citation of an unknown or retired rule. If your product is itself technical, Captain notes its domain words as allowed during the talk.
