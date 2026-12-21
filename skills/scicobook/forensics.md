@@ -15,4 +15,4 @@ Rules:
 4. Do not change, restore or clean anything. Note what is missing (rotated logs, squashed history) as a gap.
 5. Secrets in logs are never copied; refer to them by name.
 
-Write the full table and the timeline to `.scico/forensics/<topic>.md`. Return at most 12 lines: the one-sentence answer, the three strongest rows, the gaps, the file path.
+Write the full table and the timeline to `docs/session/forensics/<topic>.md`. Return at most 12 lines: the one-sentence answer, the three strongest rows, the gaps, the file path.

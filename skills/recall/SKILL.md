@@ -10,11 +10,11 @@ Before deciding, check whether it was already decided. A user decision is bindin
 ## Search order (stop when the answer is solid)
 
 1. `CLAUDE.md`, `AGENTS.md`, memory files.
-2. `docs/rules/`, `docs/decisions/` (follow superseding rows), `docs/incidents/`.
+2. `rules/`, `docs/architecture/` (the why sits beside the how), `docs/incidents/`.
 3. Git: `git log --oneline -20 -- <path>` · `git log -S '<term>'` (when a symbol appeared or vanished) · `git log --grep '<topic>'` · `git blame -L a,b <file>` then read that commit.
 4. PRs and issues (review threads hold rejected approaches), then past sessions.
 
-Name the topic and 3–5 terms first (symbols, rule IDs, feature names). Searching the whole repo for "context" is not recall: hand sweeps to `explorer`.
+Name the topic and 3–5 terms first (symbols, rule names, feature names). Searching the whole repo for "context" is not recall: hand sweeps to `explorer`.
 
 ## For each hit
 
@@ -24,8 +24,8 @@ What was decided, when, by whom (user or agent), why, and the source. Then **che
 
 ```
 Recall: refunds
-- BR-08 refund window 30 days store-local, inclusive (docs/rules/refunds.md, user-confirmed 2026-12-01)
-- D-14: no Redis cache for refunds (decisions/D-14-no-refund-cache.md; bench evidence)
+- Refund window 30 days store-local, inclusive (rules/refunds.md, user-confirmed 2026-12-01)
+- No Redis cache for refunds (docs/architecture/refunds.md, bench evidence)
 - STALE: memory says RefundService in src/pay/service.ts; moved to src/refunds/ (commit a1b2c3)
 - Rejected before: async refund queue (PR review: provider rate limits)
 Nothing found on: partial refunds

@@ -2,7 +2,7 @@
 
 Merge the reviewers' reports into one decision list, so Captain reads a table and not three reports.
 
-Input: every file in `.scico/reports/`. Output: `.scico/findings.md`.
+Input: every file in `docs/session/reports/`. Output: `docs/session/findings.md`.
 
 1. Read the reports. Do not reread the code unless two reports contradict each other; then read that one place and decide.
 2. **Dedupe** by `file:line` and claim. Keep the highest severity and list every source.

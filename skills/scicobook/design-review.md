@@ -12,4 +12,4 @@ Read, in order: `docs/design-system/MASTER.md`, the `docs/design-system/pages/<p
 
 Severity: `blocker` for an accessibility failure or a missing state the page file requires; `major` for a layout, token or motion mismatch a user would notice; `minor` for a small visual drift; `nit` for taste.
 
-Write `.scico/reports/design.md`: per screen the score, then `screen | element | design | built | severity | screenshot`, then the checklist result and what was not checked. Return at most 10 lines: the score per screen, the `blocker` and `major` rows in one line each, and the path.
+Write `docs/session/reports/design.md`: per screen the score, then `screen | element | design | built | severity | screenshot`, then the checklist result and what was not checked. Return at most 10 lines: the score per screen, the `blocker` and `major` rows in one line each, and the path.

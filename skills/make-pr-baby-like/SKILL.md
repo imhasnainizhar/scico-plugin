@@ -24,4 +24,4 @@ A TL;DR that matches the actual diff; core files separated from generated or mec
 
 ## Guardrails
 
-Never hide a behavior change inside "cleanup". Do not bypass hooks unless asked. A PR too big to fix with notes should be split, not polished.
+Never hide a behavior change inside "cleanup". A PR too big to fix with notes should be split, not polished.

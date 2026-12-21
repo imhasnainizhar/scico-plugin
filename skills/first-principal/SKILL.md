@@ -9,7 +9,7 @@ Know *why* you do it, then follow convention on purpose or break it on purpose. 
 
 **1. State the problem with no solution in it.** "Users must see order status within seconds of a change", not "we need WebSockets".
 
-**2. List the facts.** Business rules that apply (BR IDs), hard limits (latency, volume, money, law, hardware, team, budget), data facts (size, shape, rate of change, owner). Get the **numbers**; without them this is opinion. No numbers → estimate with ranges and mark the decision sensitive to them.
+**2. List the facts.** Business rules that apply, hard limits (latency, volume, money, law, hardware, team, budget), data facts (size, shape, rate of change, owner). Get the **numbers**; without them this is opinion. No numbers → estimate with ranges and mark the decision sensitive to them.
 
 **3. Audit the assumptions of the usual approach.**
 
@@ -22,7 +22,7 @@ A mandated convention (company standard, compliance) is a fact, not an assumptio
 
 **5. Compare** with the conventional one on complexity, cost, risk, familiarity, tooling and reversibility. An unfamiliar design carries a real team cost: count it.
 
-**6. Decide, and write the flip point:** the single assumption that, if wrong, changes the decision. Log it in `recipe-pls`.
+**6. Decide, and write the flip point:** the single assumption that, if wrong, changes the decision. Log it in `recipe-pls`; a decision that shapes the design also goes into its `docs/architecture/` file with this flip point.
 
 Ask along the way: what would this look like if it were easy? Is this complexity serving a requirement or a fear? Which costs are real and which are habit?
 

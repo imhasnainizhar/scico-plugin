@@ -38,6 +38,11 @@ description: Prove it works before saying done. Check the real artifact on the s
 | Migration | row counts and sample reads before and after |
 | UI | the screen driven, not the component's tests |
 | CI or deploy fix | the real pipeline run, not a local imitation |
+| A chosen or synthesized design (`arena-of-legends`) | treat it like any other output: verify the winner on the surface a user touches. This checks that it works; it does not rank it |
+
+## When the check finds a problem the earlier stages missed
+
+Name the cause; do not paper over it. Either the framing was wrong (the prompt, the yardstick or the rules): fix it and re-run from the start. Or an earlier stage caught it and you missed it (a reviewer's finding, a contestant's fix): go back to that stage. Never patch the result quietly to make the check pass.
 
 ## Report
 

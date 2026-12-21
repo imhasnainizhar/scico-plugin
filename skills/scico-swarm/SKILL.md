@@ -21,13 +21,13 @@ Fan out only what can really run in parallel, then verify the whole. The caller 
 | Shape | For | Workers get | Result |
 |---|---|---|---|
 | **Partition** | the build step, migrations, audits, codemods | disjoint slices | the union |
-| **Race** | uncertain design, perf tuning | one goal, different approaches, each a throwaway `prototype` in its own `.scico/prototypes/<entry>/` folder | the winner by an objective judge fixed **before** spawning (benchmark numbers, a measured answer); the winning approach is then built as a normal slice |
-| **Gauntlet** | pre-merge review | the same `.scico/review.diff`, different judges | deduped findings, highest severity kept |
+| **Race** | perf tuning, a measured answer (a contested design goes to `arena-of-legends`) | one goal, different approaches, each a throwaway `prototype` in its own `docs/session/prototypes/<entry>/` folder | the winner by an objective judge fixed **before** spawning (benchmark numbers, a measured answer); the winning approach is then built as a normal slice |
+| **Gauntlet** | pre-merge review | the same `docs/session/review.diff`, different judges | deduped findings, highest severity kept |
 | **Scout** | "how does X work" | one question, different angles | one map; cited code settles disagreements |
 
 ## Steps
 
-1. Write the split: worker → slice or approach → owned files → rule IDs → scicobook task → done-when. **Check that write sets do not overlap.**
+1. Write the split: worker → slice or approach → owned files → rules → scicobook task → done-when. **Check that write sets do not overlap.**
 2. Size it: 2–8 workers; fewer, larger slices beat many tiny ones.
 3. Spawn all workers in one message, in the background, each with a pointer brief (the brief shape in `scico-mode`) and a fixed return shape.
 4. Wait for the notifications without polling; record each result as it lands.

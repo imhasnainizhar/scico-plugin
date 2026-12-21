@@ -35,7 +35,7 @@ Scico has 6 agents
 | **gray-hunter** | Code comments: decides which should go. Read-only. | sonnet 5.5, high |
 | **scico-quality-reviewer** | Maintainability audit. Optional, read-only. | sonnet 5.5, high |
 
-The three reviewers read one shared diff, have no shell, write their full report to `.scico/reports/` and return ≤10 lines.
+The three reviewers read one shared diff, have no shell, write their full report to `docs/session/reports/` and return ≤10 lines.
 
 Every agent is spawned fresh for one job and ends with it. Every agent starts at high effort on sonnet 5.5, except explorer, which starts on haiku 5.5. Captain uses **opus 5.5 at medium effort** for one spawn only for risky work or a single retry after a failure, and runs mechanical jobs (`triage`, `report`, `stub-contract`, a conflict-free `merge-sync`) on haiku 5.5. The rules are in [scico-mode](skills/scico-mode/SKILL.md).
 
@@ -48,6 +48,7 @@ you ──► /scico-mode ──► Captain
  2 BUILD    scico-agents write the code and its tests (in parallel when slices are independent)
  3 TEST     a run-checks agent runs the full suite; RED goes back to 2
  4 REVIEW   scico-reviewer, gray-hunter (+ quality reviewer, optional) read one diff; fixes, a re-review of what changed, then 3 again
+   (consensus mode: three scico-reviewers vote on the whole result; 2 of 3 to ship)
  5 SHIP     a PR per feature, then its scico-agent pampers it: fixes CI, answers reviews, merges the base in
  6 DONE     one result: what works, what was verified, the PRs, every assumption
 
@@ -56,7 +57,7 @@ A new or changed rule, at any time, goes back to 2 for that rule only.
 
 **Tests that matter.** Scico copies Lauren Tan's bug-targeted testing (see [tdd](skills/tdd/SKILL.md)), and proves every result on the real surface ([scico-do-it-works](skills/scico-do-it-works/SKILL.md)): the scico-agent building a slice writes its tests, each only if it names a real bug that no other test catches, red first when the path is cheap, with no quota and no cap. Tests are behavioral, never about the code's shape ([scico-no-peeking-under-the-hood](skills/scico-no-peeking-under-the-hood/SKILL.md)). A bug found in review or CI gets one failing regression test first, then the fix. A rule with no cheap test gets a `verify:` check.
 
-**Decisions that survive.** `.scico/rules.md` holds every rule you state, verbatim, written before Captain replies. `docs/` holds the precise version (architecture, decisions, design system), and your business rules live where you keep them, outside the repo or in `docs/rules/`. Hooks put the mode, the ledger and the index back after compaction.
+**Decisions that survive.** `docs/ledger.md` holds every rule you state, verbatim, written before Captain replies. `docs/` holds the precise version (architecture and why it was chosen, design system), and your business rules live where you keep them, outside the repo or in `rules/`. Hooks put the mode, the ledger and the index back after compaction.
 
 ## ScicoBook
 
@@ -90,8 +91,8 @@ Sorted by importance, most important first. Descriptions are short so they cost 
 | 20 | `artifact` | Pre-build only: tryable options and prototypes that open in any browser, built by a scico-agent |
 | 21 | `scrub-the-diff` | Strip AI clutter from a code diff without changing behavior |
 | 22 | `say-it-plain` | Rewrite machine-sounding prose into plain, specific text |
-| 23 | `technical-writing` | Docs, READMEs, RFCs, PR text and commit messages; keeps business rules, implementation and decisions in three different places |
-| 24 | `recipe-pls` | Append-only decision log with evidence and review flags |
+| 23 | `technical-writing` | Docs, READMEs, RFCs, PR text and commit messages; keeps business rules and architecture in different places |
+| 24 | `recipe-pls` | Append-only run log with evidence and review flags; design decisions also go into `docs/architecture/` |
 | 25 | `make-pr-baby-like` | Easy-to-review pull requests |
 | 26 | `what-did-we-done` | A short status update of what shipped |
 | 27 | `reflect` | Turn misses into guards or skill edits |
@@ -106,6 +107,7 @@ Sorted by importance, most important first. Descriptions are short so they cost 
 | 36 | `scico-review` | \* Rubric for the bug and security reviewer |
 | 37 | `scico-quality-review` | \* Rubric for the maintainability reviewer |
 | 38 | `gray-hunter` | \* Rubric for the comment hunter |
+| 39 | `arena-of-legends` | Contested design: same prompt to parallel scico-agents, each solution reviewed end to end, best one chosen |
 
 ## Hooks
 
@@ -121,8 +123,5 @@ More: [hooks/README.md](hooks/README.md).
 agents/           5 agent files (6 agents with Captain)
 skills/<name>/    SKILL.md (+ references/ for some; scicobook holds its task files beside SKILL.md)
 hooks/            hooks.json and scripts
-scripts/          scico_mode.py and its tests
-evals/            behavior evals (claude plugin eval)
+scripts/          scico_mode.py and its unit tests (python3 -m unittest scripts/test_scico_mode.py)
 ```
-
-Testing Scico itself: [evals/README.md](evals/README.md).

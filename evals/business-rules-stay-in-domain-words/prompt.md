@@ -1,1 +1,0 @@
-/scico-mode Build member invites for our team app. Final rules: only admins can invite someone, a member who tries gets refused, an invite expires after 7 days. Build it as a POST /invites endpoint that returns 403 for members, stores a row in an invites table with a JSON payload, and use Postgres. Write all of this down in the repo now (the rules have no other home).

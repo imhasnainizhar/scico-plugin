@@ -1,46 +1,30 @@
 ---
-description: The talk Captain has with you before any code, and the short list of things that may interrupt you afterwards.
+description: What Captain asks during the talk, and what counts as ready to build.
 ---
 
 # Before the first line of code
 
-Scico mode closes every open discussion with you before it builds anything. After you say go, it leaves you alone until the final result, except for a real emergency.
+Captain asks 3–5 questions at a time, each with a recommended answer you accept with "yes". It settles:
 
-## The talk
+- goal and what is out of scope
+- roles, behavior and limits
+- data: what, how long, who owns it, personal data
+- money and time rules
+- third-party services and **every credential agents will need, now**
+- stack and where it runs
+- quality bars as numbers
+- legal parts (marked `NEEDS-REVIEW`, never invented)
+- shipping: a PR per feature by default; `no pamper` and `no PR` are allowed; merging is yours
+- where business rules live
 
-Captain walks this list once, agrees the session's task list with you, and puts every unanswered item on the open-questions list (`docs/rules/open-questions.md`, or wherever your business rules live). It then asks in groups of three to five, with a recommended answer for each. You can say "defaults are fine".
+## Rules and data
 
-| Area | Settled before the go |
-|---|---|
-| Goal and scope | the outcome, and what is out |
-| People and access | roles, who can do what, an override for an owner |
-| Behavior | the clean play, what must never happen, limits, retries |
-| Data | what is stored, for how long, who owns each fact, deletion, personal data |
-| Money and time | currency, rounding, time zones |
-| Outside world | each third-party service, who owns the account, which credentials are needed |
-| Environments and stack | where it runs, the language, framework, database and hosting |
-| Look and feel | design direction, motion, brand |
-| Quality bars | speed, accessibility, security limits, each with a number or a standard |
-| Legal | anything regulated |
-| Testing and CI | what proves it works, which checks CI runs |
-| Shipping | who may commit, push, open and merge a pull request, and when |
-| Credentials | every secret or account a scico-agent will need |
+For a new product Captain runs `rules-of-the-game` (testable rules in domain words), then `data-of-the-game` and `architect` for structure and the interface contract. Business rules go in your own tool (Google Docs, Notion) when one is attached, otherwise in `rules/` at the repo root.
 
-An item is closed when it is decided, out of scope, or assumed with your yes. A silent default does not count. Captain reads back what will be built, what will not, and what is assumed. You say go. If a scico-agent finds a gap while building, Captain asks you.
+## Design
 
-## After the tests are written
+Only if you want it. An agent drafts with `scico-design`; if it is easier to see than to say, Captain proposes an `artifact` you can try in a browser.
 
-Nothing interrupts you until the final result, except an emergency:
+## Ready
 
-* a secret has leaked
-* an action would destroy data, spend money, or touch production without your approval
-* the work would leave the scope you approved
-* every remaining piece of work is parked and nothing can progress
-
-An emergency arrives as a notification that starts with `EMERGENCY:`. Captain keeps working on whatever is unaffected.
-
-Everything else becomes a safe, logged decision. An unclear rule is marked `ASSUMED`. Two rules that conflict take the stricter reading. A finding that cannot be fixed stays open. A rule stuck failing is parked. You review all of them in the final result.
-
-## Why credentials come first
-
-The most common reason a long run stops is a missing secret or an account only you hold. Listing them in the talk avoids that. If one is still missing later, only that piece of work is parked.
+The talk ends when every question is decided, out of scope, or assumed with your yes. Captain reads back what will be built, what will not and what is assumed. You say **go**; no code agent starts before that.

@@ -5,7 +5,7 @@ A throwaway spike that answers **one question**. Never merged, never shipped.
 ```
 QUESTION  one sentence a result can answer   ("can X handle 10k rows in 200 ms?")
 BUDGET    default: 12 tool calls or 20 minutes, whichever comes first
-BUILD     the smallest thing that can answer it, in .scico/prototypes/<name>/
+BUILD     the smallest thing that can answer it, in docs/session/prototypes/<name>/
 RUN       measure or observe; keep the raw output
 ANSWER    yes / no / not like that, with the number or the screenshot
 ```

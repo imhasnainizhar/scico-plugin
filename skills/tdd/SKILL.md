@@ -59,7 +59,7 @@ A question the rules cannot answer ("what happens at exactly midnight?") is a **
 
 ## In a Scico cycle
 
-The scico-agent building a slice writes that slice's tests, as pstack does: red first when the path is cheap, a closest real check (`verify:`) when it is not. No one seals or owns the tests; the rule is the truth. Name the bug in the test's name or a one-line comment (`// BR-04: a refund above the captured amount is accepted`). A `verify:` line names the check and why no test. Rust: assert on the returned `Result` or value, never `#[should_panic]`, which a `todo!()` stub passes. A case that changes what a rule promises is never tested on the spot: report it as `EDGE:` (`scico-agent` skill).
+The scico-agent building a slice writes that slice's tests, as pstack does: red first when the path is cheap, a closest real check (`verify:`) when it is not. No one seals or owns the tests; the rule is the truth. Name the bug in the test's name or a one-line comment (`// a refund above the captured amount is accepted`). A `verify:` line names the check and why no test. Rust: assert on the returned `Result` or value, never `#[should_panic]`, which a `todo!()` stub passes. A case that changes what a rule promises is never tested on the spot: report it as `EDGE:` (`scico-agent` skill).
 
 **A bug found in review or CI.** The `review-fix` scico-agent writes the one failing regression test, shows its failure, makes the smallest fix, then reruns that test and its neighbors. A finding that is not a bug (style, naming) gets no test.
 

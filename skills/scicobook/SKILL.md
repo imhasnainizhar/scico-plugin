@@ -27,7 +27,7 @@ Specialized, fixed tasks for scico-agents, Captain's task executors. Captain nam
 | `planning` | turn an approved goal into slices, order, risks | plan template |
 | `feature` | a small feature with no new business rule | steps |
 | `evaluation` | score candidates against fixed criteria | scorecard |
-| `triage` | merge reviewer reports into `.scico/findings.md` | sorted table |
+| `triage` | merge reviewer reports into `docs/session/findings.md` | sorted table |
 | `report` | draft the final result for Captain to relay | fixed sections |
 | `design-review` | check built UI against the chosen design and motion spec | comparison steps |
 | `run-checks` | run tests, the full suite, coverage or the review diff, and report results | command table |

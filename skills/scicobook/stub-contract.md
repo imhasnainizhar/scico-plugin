@@ -1,6 +1,6 @@
 # stub-contract
 
-For each `IF-xx` in `docs/architecture/interface-contract.md`:
+For each entry in `docs/architecture/interface-contract.md`:
 
 - [ ] The entry point exists at the stated path with the stated signature, input and output types
 - [ ] The error types the contract lists exist
@@ -8,4 +8,4 @@ For each `IF-xx` in `docs/architecture/interface-contract.md`:
 - [ ] Nothing else is implemented, no helper, no default return value
 - [ ] Imports resolve and the project compiles or type-checks
 
-Report the `IF` IDs created. A contract entry that cannot be expressed in the language → `Open`, never improvise a signature.
+Report the entries created. A contract entry that cannot be expressed in the language → `Open`, never improvise a signature.

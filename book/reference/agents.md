@@ -1,20 +1,16 @@
 ---
-description: The six agents in Scico, Captain included, and what each one does.
+description: The six agents in Scico, Captain included.
 ---
 
 # Agents
 
-Agents are the team members. There are six, Captain included. Each has one job. The instructions they follow are [skills](skills.md).
-
-| Agent | What it does | Writes files? |
+| Agent | Job | Writes files |
 |---|---|---|
-| **Captain** | Your main chat under Scico mode. Plans, writes the decisions into `docs/`, orchestrates, and delegates all code. Its role lives in the [scico-mode](https://github.com/imhasnainizhar/scico-plugin/blob/main/skills/scico-mode/SKILL.md) skill. | No |
-| [`scico-agent`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/scico-agent.md) | The task executor. Captain leads; a scico-agent runs one task: a slice of the code, a test run, a stub, a script, a fix, a pipeline or an artifact, by a [ScicoBook](scicobook.md) job. Many can run at once. Never prompts you: questions and test-change requests go to Captain. | Production code |
-| [`scico-reviewer`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/scico-reviewer.md) | Reads a change for bugs, security problems and broken rules. | No |
-| [`scico-quality-reviewer`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/scico-quality-reviewer.md) | Judges how clean and maintainable the code is. Optional. | No |
-| [`gray-hunter`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/gray-hunter.md) | Reads code comments and decides which should go: `KILL`, `ENCODE`, `RESHAPE`, `HOLD` or `SPARE`. | No |
-| [`explorer`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/explorer.md) | Searches the codebase and the web, then returns a short answer instead of a pile of files. | No |
+| **Captain** | your main chat in Scico mode: talks, plans, writes `docs/`, keeps the ledger, delegates everything else | notes only |
+| `scico-agent` | runs one task from [ScicoBook](scicobook.md): code and tests, test runs, fixes, git, CI, artifacts, PRs. Never asks you; never merges | yes |
+| `scico-reviewer` | bugs, security problems and broken rules in the diff | its report only |
+| `scico-quality-reviewer` | structure, size, naming and AI slop; optional | its report only |
+| `gray-hunter` | a verdict for every code comment: `KILL`, `ENCODE`, `RESHAPE`, `HOLD` or `SPARE` | its report only |
+| `explorer` | every code search, read and web question; returns a short answer | no |
 
-{% hint style="info" %}
-Captain is your main chat in Scico mode and is counted here as the sixth agent. It is not a spawned helper: it leads, and runs no code or tests itself. Every agent starts at high effort, on sonnet 5.5 except explorer (haiku 5.5); Captain may promote one spawn, at most to opus 5.5 at medium. Agents with a fixed tool list (the reviewers, explorer) only use the skills preloaded into them. `scico-agent` can use more, so you can ask Captain to name another skill in a scico-agent's brief.
-{% endhint %}
+Agents start on sonnet 5.5 at high effort; `explorer` on haiku 5.5. Captain may use opus 5.5 at medium for really complex work, and haiku 5.5 for mechanical jobs (`run-checks`, `triage`, `report`, `stub-contract`, a conflict-free `merge-sync`). The three reviewers read one shared diff, have no shell and return at most 10 lines.

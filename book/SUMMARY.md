@@ -11,4 +11,4 @@
 * [Agents](reference/agents.md)
 * [Skills](reference/skills.md)
 * [ScicoBook](reference/scicobook.md)
-* [Project docs](reference/project-docs.md)
+* [Project files](reference/project-docs.md)
