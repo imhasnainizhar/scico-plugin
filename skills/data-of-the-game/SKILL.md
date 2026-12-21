@@ -11,7 +11,7 @@ The board and the pieces. Start from the rulebook (`rules-of-the-game`), never f
 
 1. **Pieces (entities).** For each noun: identity (natural or surrogate key), owner, lifecycle, mutable or append-only.
 2. **Positions (relations).** Cardinality, ownership versus reference, on-delete behavior (cascade, restrict, set null, soft delete).
-3. **Rules to constraints.** Give every rule a home: `NOT NULL`, `UNIQUE`, `CHECK`, foreign keys, enums, exclusion constraints, partial unique indexes. What the database cannot enforce becomes a type plus an Arbiter test; say which.
+3. **Rules to constraints.** Give every rule a home: `NOT NULL`, `UNIQUE`, `CHECK`, foreign keys, enums, exclusion constraints, partial unique indexes. What the database cannot enforce becomes a type plus a test; say which.
 4. **Game states.** Replace boolean clusters (`is_paid`, `is_shipped`, `is_cancelled`) with one `status` plus timestamps, or a table per state when fields differ by state.
 5. **Plays (access patterns).** List the 5–10 real queries with filters and sorts; index for those only. Note hot rows and write contention.
 6. **Draw the board:** a Mermaid ER diagram.

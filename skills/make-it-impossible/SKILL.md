@@ -14,7 +14,7 @@ A reminder is a wish; structure is a guarantee. If a mistake happened once, a pe
 | 1 Unrepresentable | types, schema | a state enum instead of booleans, `NonEmptyVec`, a `Money` newtype, DB `CHECK`, FK, `UNIQUE` |
 | 2 Uncompilable | compiler, type checker | exhaustive `match` or `never`, branded IDs, `pub(crate)`, `#[must_use]` |
 | 3 Unmergeable | lint, test, CI | `no-restricted-imports`, clippy `disallowed_methods`, an architecture test, a test pinning the invariant |
-| 4 Blocked at action time | hooks | a PreToolUse hook rejecting edits to Arbiter's tests, a pre-commit hook blocking `.env` |
+| 4 Blocked at action time | hooks | a PreToolUse hook rejecting edits to generated files, a pre-commit hook blocking `.env` |
 | 5 Documented | CLAUDE.md, skill, README | only for judgment a machine cannot check; say why no higher rung fits |
 
 ## Steps
@@ -34,7 +34,7 @@ Prefer rung 3 in CI: a check that runs on every pull request outranks one that r
 - A noisy guard gets bypassed: fix or remove false positives fast. One strong guard beats three weak ones.
 - Never blanket-disable. Agents need guards as much as people: hooks and tests do not get tired.
 - Data rules get both the DB constraint and the domain type; they protect different paths.
-- A hook script reads the tool call as JSON on stdin and exits 2 with a message to block it. Keep it under a second, deterministic and narrow. `scripts/scico_arena.py guard` is the reference, backed by a content-based `watch` so the guarantee does not rest on parsing commands.
+- A hook script reads the tool call as JSON on stdin and exits 2 with a message to block it. Keep it under a second, deterministic and narrow.
 
 ## Cases
 

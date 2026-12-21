@@ -28,18 +28,12 @@ Context, the choice, the alternatives rejected and why. Short.
 - `Rules:` lists the rule IDs the decision affects, or `none` for a purely technical choice.
 - Decisions are append-only. Never edit the substance of an accepted one.
 
-## Generated files
+## Indexes
 
-`index.md` in `business/` and `decisions/`, and `trace.md`, are written by `scripts/scico_docs.py`. Do not edit them. They are checked for staleness, so a hand edit or a forgotten run fails the check.
+`index.md` in `business/` and `decisions/` list the files in each folder. Captain keeps them current by hand when it adds or removes a file.
 
-```
-python3 scripts/scico_docs.py all     write the indexes and the trace, then check
-python3 scripts/scico_docs.py check   check only (CI-safe; exits 1 on any problem)
-```
 
-The check reports technical words in a business rule, a business file that points at design, a duplicate rule ID, an area file over 300 lines, an implementation file that cites no rule, a decision without `Status:` or `Rules:`, a citation of an unknown or retired rule, and stale generated files.
 
-`trace.md` lists every rule with the test files that carry its tag, the kinds of test covered, and a gap column. A rule with no tagged test is a gap.
 
 In Scico a hook runs `all` after every write under `scico/`, so nobody runs it by hand.
 

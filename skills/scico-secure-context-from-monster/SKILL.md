@@ -45,7 +45,7 @@ scico/
   business/
     <area>.md              BR-xx, BH-xx, NF-xx
     access.md              permission matrix, once there are two roles
-    index.md               GENERATED
+    index.md               map of the area: id | title | file (kept by hand)
   design-system/
     MASTER.md              profile, dials, tokens, motion language, rules
     pages/<page>.md        one page or area: overrides, states, the artifact or draft it was chosen from
@@ -57,14 +57,13 @@ scico/
     benchmarks.md          P-xx
   decisions/
     D-<n>-<slug>.md        one decision per file: Status, Rules, the options rejected
-    index.md               GENERATED
-  trace.md                 GENERATED: rule → tests, and the gaps
+    index.md               map: D-n | title | status (kept by hand)
 ```
 
 - Create a file only when its first row exists. IDs are stable and never reused; a replaced row is struck (`~~BR-05~~ replaced by BR-12`).
 - Every hand-written file starts `Rev: n | Updated: <date>`; bump `rev` in the file and in `index.md` on each change.
 - The formats of each layer are in `technical-writing` (`references/project-docs.md`) and, for the design system, `scico-design` (`references/design-system.md`).
-- A hook regenerates the indexes and trace after every write under `scico/` and reports problems; fix the layer the problem came from.
+- No hook checks these files. Captain keeps each `index.md` current by hand in the same step as the write, and the reviewers flag a rule in the wrong layer.
 
 ## 5. `rules/`
 

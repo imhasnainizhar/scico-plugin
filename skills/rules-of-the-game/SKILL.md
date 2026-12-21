@@ -1,11 +1,11 @@
 ---
 name: rules-of-the-game
-description: Write the rulebook for what is being built with the user, as numbered testable rules (BR, BH, NF). Arbiter referees against it.
+description: Write the rulebook for what is being built with the user, as numbered testable rules (BR, BH, NF). Tests and reviews check the build against it.
 ---
 
 # Rules of the game
 
-A game has players, a board, legal moves, fouls and a way to score. So does your product. The rulebook (`scico/business/`, one file per area such as `members.md` or `billing.md`) is the contract between the user, Captain and Arbiter: **a behavior that is not in it is not guaranteed.** Captain proposes, the user decides, Arbiter referees.
+A game has players, a board, legal moves, fouls and a way to score. So does your product. The rulebook (`scico/business/`, one file per area such as `members.md` or `billing.md`) is the contract between the user, Captain and the scico-agents: **a behavior that is not in it is not guaranteed.** Captain proposes, the user decides, the reviewers check the build against it.
 
 ## Interview: one question set per part of the game
 
@@ -40,7 +40,7 @@ NF-01  Applying a coupon responds in ≤ 300 ms at p95 with 50 concurrent users.
 | `BH` | what a user or caller observes: screens, responses, messages, timings |
 | `NF` | a quality bar with a number or a checkable standard (WCAG 2.2 AA, zero serious axe violations) |
 
-- **Domain words only.** A rule says what a user or caller can see or do. Tables, columns, endpoints, status codes, JSON, libraries and frameworks belong in `scico/implementation/`, never here, and a rule never cites an implementation file or a decision. Test: someone who uses the product can confirm the rule without reading code. `scico_docs.py check` fails on technical words (table, column, endpoint, API, SQL, JSON, HTTP, status code, database, schema, middleware, JWT, UUID, library and framework names). A domain word that looks technical (a restaurant "table") goes in `allow` in `.scico/docs.json`; never reword a rule to dodge the check. Limits are rules ("10 invites per minute"); the mechanism that enforces them is not. One area per file; split a file that passes 300 lines.
+- **Domain words only.** A rule says what a user or caller can see or do. Tables, columns, endpoints, status codes, JSON, libraries and frameworks belong in `scico/implementation/`, never here, and a rule never cites an implementation file or a decision. Test: someone who uses the product can confirm the rule without reading code. Technical words (table, column, endpoint, API, SQL, JSON, HTTP, status code, database, schema, JWT, UUID, library names) are a sign the rule is about the mechanism: reword it, unless the word is a real domain word (a restaurant "table"). Limits are rules ("10 invites per minute"); the mechanism that enforces them is not. One area per file; split a file that passes 300 lines.
 - **Testable or it is not a rule.** One rule, one behavior; an "and" usually means two rules.
 - **Fouls are the most valuable rules:** they produce the best tests.
 - **Stable IDs.** Never renumber; retire with `~~BR-05~~ replaced by BR-12`. Numbers carry units and inclusivity.
@@ -63,6 +63,6 @@ NF-01  Applying a coupon responds in ≤ 300 ms at p95 with 50 concurrent users.
 | The user cannot decide | Propose the safest default, mark `ASSUMED`, move on |
 | Existing code, no rules | Write rules from current behavior, mark `OBSERVED`, ask which are intended |
 | Law or regulation involved | `NEEDS-REVIEW`; never invent legal requirements |
-| A rule changes mid-build | Update the row, log it in `recipe-pls`; a fresh Arbiter rewrites its tests (`scico-mode`) |
+| A rule changes mid-build | Update the row, log it in `recipe-pls`; a scico-agent updates that rule's code and tests (`scico-mode`) |
 
-Done when every behavior in scope has a rule, every state machine lists its moves, open questions are answered or explicitly assumed, and Arbiter's rule check has no blocking objection. Next: `data-of-the-game`.
+Done when every behavior in scope has a rule, every state machine lists its moves, open questions are answered or explicitly assumed, and no rule contradicts another. Next: `data-of-the-game`.

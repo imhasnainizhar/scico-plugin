@@ -28,7 +28,7 @@ A finding without a failure scenario is an opinion. Ship only findings you can m
 | Data | one-step drop or rename, table locks, non-idempotent backfills, multi-write without a transaction, cascades that delete too much |
 | Rules | each broken project or business rule, quoted with its location |
 | Tests | changed behavior with no test, tests that cannot fail (asserting on mocks), snapshots accepted blindly |
-| **Test gaming** (always `critical` in Scico) | code that branches on the test environment (`NODE_ENV === 'test'`, `cfg!(test)` outside tests), special cases matching fixture values, edits to runner config, ignore patterns, CI filters, `--passWithNoTests` or coverage thresholds by anyone but Arbiter, tests deleted or renamed in the diff |
+| **Test gaming** (always `critical` in Scico) | code that branches on the test environment (`NODE_ENV === 'test'`, `cfg!(test)` outside tests), special cases matching fixture values, edits to runner config, ignore patterns, CI filters, `--passWithNoTests` or coverage thresholds by anyone, tests deleted or renamed in the diff |
 
 ## Severity and output
 
