@@ -4,7 +4,7 @@
 
 | Event | Script | Does |
 |---|---|---|
-| `SessionStart` (first), `UserPromptSubmit`, `PostToolUse` (Bash) | `../scripts/scico_mode.py session-start`, `prompt`, `watch` | Mode memory. A prompt starting with `/scico-mode` (or Captain's `scico_mode.py on`, recorded by `watch` for the main chat only) marks the session on in `.scico/mode.json`, creates `.scico/rules.md` if missing, and `stop scico` marks it off. While on, every prompt gets a one-line reminder (you are Captain, record any rule in the ledger first). After compaction or resume of an on-session, `session-start` prints the mode banner, the ledger (up to 200 lines) and `scico/index.md` (up to 40 lines) when it exists. A new session of the project is told the mode was on before, never switched on. Entries older than 30 days are pruned. Never blocks: on error it exits 1 |
+| `SessionStart` (first), `UserPromptSubmit`, `PostToolUse` (Bash) | `../scripts/scico_mode.py session-start`, `prompt`, `watch` | Mode memory. A prompt starting with `/scico-mode` (or Captain's `scico_mode.py on`, recorded by `watch` for the main chat only) marks the session on in `.scico/mode.json`, creates `.scico/rules.md` if missing, and `stop scico` marks it off. While on, every prompt gets a one-line reminder (you are Captain, record any rule in the ledger first). After compaction or resume of an on-session, `session-start` prints the mode banner, the ledger (up to 200 lines) and `docs/index.md` (up to 40 lines) when it exists. A new session of the project is told the mode was on before, never switched on. Entries older than 30 days are pruned. Never blocks: on error it exits 1 |
 
 ## Limits
 

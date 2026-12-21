@@ -1,12 +1,12 @@
 # Project docs: where each kind of writing lives
 
-The layers, the folder layout and the one-way reference rule are the Scico Layout Method, defined once in `scico-mode`. This file holds only how each layer is written.
+The layers, the folder layout and the one-way reference rule are defined once in `scico-mode`. This file holds only how each layer is written.
 
 ## Business rules
 
-How a business rule is written (domain words only, the support-person test, stable IDs, the permission matrix, the `allow` list) is in `rules-of-the-game`.
+How a business rule is written (domain words only, the support-person test, stable IDs, the permission matrix) is in `rules-of-the-game`. Where they live (outside the repo, or `docs/rules/`) is in `scico-mode`.
 
-## Implementation
+## Architecture
 
 - One file per concern: `data-model.md`, `interface-contract.md`, `architecture.md`, or per area when large.
 - Every file lists the rule IDs it serves. A file that serves no rule is either dead or hiding a missing rule.
@@ -30,12 +30,8 @@ Context, the choice, the alternatives rejected and why. Short.
 
 ## Indexes
 
-`index.md` in `business/` and `decisions/` list the files in each folder. Captain keeps them current by hand when it adds or removes a file.
+`index.md` in `docs/` and `docs/decisions/` list the files in each folder. Captain keeps them current by hand when it adds or removes a file.
 
-
-
-
-In Scico a hook runs `all` after every write under `scico/`, so nobody runs it by hand.
 
 ## Writing all of it
 

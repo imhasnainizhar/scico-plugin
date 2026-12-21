@@ -10,7 +10,7 @@ Before deciding, check whether it was already decided. A user decision is bindin
 ## Search order (stop when the answer is solid)
 
 1. `CLAUDE.md`, `AGENTS.md`, memory files.
-2. `scico/business/`, `scico/decisions/` (follow superseding rows), `docs/incidents/`.
+2. `docs/rules/`, `docs/decisions/` (follow superseding rows), `docs/incidents/`.
 3. Git: `git log --oneline -20 -- <path>` · `git log -S '<term>'` (when a symbol appeared or vanished) · `git log --grep '<topic>'` · `git blame -L a,b <file>` then read that commit.
 4. PRs and issues (review threads hold rejected approaches), then past sessions.
 

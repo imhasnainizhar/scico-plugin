@@ -12,7 +12,7 @@ A finding without a failure scenario is an opinion. Ship only findings you can m
 
 1. The diff your agent file names.
 2. Each changed file in full, and the callers of every changed signature. Bugs live where the change meets unchanged code.
-3. The rules: `CLAUDE.md` or `AGENTS.md` (else `rules/index.md` and its `security`, `errors-and-logging`, `ci-checks` files), lint config, `scico/business/`, and active rows of `.scico/rules.md`.
+3. The rules: `CLAUDE.md` or `AGENTS.md` and the `.claude/rules/` or `.agent/rules/` files that apply (`security`, `errors-and-logging`, `ci-checks`), lint config, `docs/rules/`, and active rows of `.scico/rules.md`.
 
 ## What to look for
 

@@ -12,7 +12,7 @@ One source of truth for how the product looks and moves. `scico-design` and `sci
 
 ## Files
 
-The design system lives in `scico/design-system/`: `MASTER.md`, `pages/<page>.md`, `components/<name>.md` and the token export. The folder is part of the Scico Layout Method (`scico-mode`).
+The design system lives in `docs/design-system/`: `MASTER.md`, `pages/<page>.md`, `components/<name>.md` and the token export. The folder is part of the project docs layout (`scico-mode`).
 
 ## MASTER.md shape
 
@@ -28,7 +28,7 @@ Feeling: <3 words>
 ## Motion          personality and language from `scico-motion` Part 1; duration, easing and spring tokens from `scico-motion`
 ## Themes          light / dark / high-contrast: which semantic tokens each one swaps
 ## Rules           project-specific do / don't (e.g. "no shadows; elevation by border")
-## Decisions       pointer to scico/decisions/ rows
+## Decisions       pointer to docs/decisions/ rows
 ```
 
 Values marked `default` came from skill defaults, not from the user, and are the first to revisit.

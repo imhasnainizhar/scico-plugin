@@ -63,7 +63,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 ## Project docs
 
-In a project with `scico/`, the layers and the folder layout follow the Scico Layout Method (`scico-mode`); how each layer is written is in `references/project-docs.md`. Read it before you write or restructure project docs.
+In a project with `docs/`, the layers and the folder layout follow `scico-mode`; how each layer is written is in `references/project-docs.md`. Read it before you write or restructure project docs.
 
 ## Voice and repo specifics
 

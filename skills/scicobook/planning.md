@@ -2,7 +2,7 @@
 
 Turn Captain's approved goal into a plan Captain only has to read. Read-only; writes `.scico/plan.md`.
 
-1. Read the goal, the `scico/` files and the coding rules the brief names.
+1. Read the goal, the `docs/` files and the coding rules the brief names.
 2. Map the code the work touches. Search with Grep and Glob, read excerpts, never whole directories.
 3. Produce, in this order:
 

@@ -8,7 +8,7 @@ Scico mode closes every open discussion with you before it builds anything. Afte
 
 ## The talk
 
-Captain walks this list once, agrees the session's task list with you, and puts every unanswered item on `scico/open-questions.md`. It then asks in groups of three to five, with a recommended answer for each. You can say "defaults are fine".
+Captain walks this list once, agrees the session's task list with you, and puts every unanswered item on the open-questions list (`docs/rules/open-questions.md`, or wherever your business rules live). It then asks in groups of three to five, with a recommended answer for each. You can say "defaults are fine".
 
 | Area | Settled before the go |
 |---|---|

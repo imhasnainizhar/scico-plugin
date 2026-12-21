@@ -16,7 +16,7 @@ Use it when all of these hold:
 - the user has not already decided it;
 - the answer changes what gets built.
 
-Skip it, and say so in one line, when the ask is clear, the decision is already in `scico/decisions/` or the ledger, the work has no visual or tunable side (backend, config, refactor), or the build is already underway. After the user decides and the values are recorded, the artifact is done: do not update it to track the build, and do not ship it.
+Skip it, and say so in one line, when the ask is clear, the decision is already in `docs/decisions/` or the ledger, the work has no visual or tunable side (backend, config, refactor), or the build is already underway. After the user decides and the values are recorded, the artifact is done: do not update it to track the build, and do not ship it.
 
 ## A scico-agent builds it, always
 
