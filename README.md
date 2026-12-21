@@ -28,7 +28,7 @@ Scico has 6 agents
 
 | Agent | Role |  Default Model |
 |---|---|---|
-| **Captain** | Your main chat: talks to you, plans, writes the business rules into `scico/`, orchestrates. Writes no production code. | your session |
+| **Captain** | Your main chat: talks to you, plans, files decisions in `docs/` and business rules where you keep them, orchestrates. Writes no production code. | your session |
 | **scico-agent** | The task executors. Each takes a brief and one **scicobook** task (23 fixed jobs, listed in [ScicoBook](book/reference/scicobook.md)). Code and its tests, test runs, big tooling and git jobs, merging reviews and drafting the result go here. | sonnet 5.5, high |
 | **explorer** | Every search and every finding. Read-only. | haiku 5.5, high |
 | **scico-reviewer** | Bugs, security problems and broken rules. Read-only. | sonnet 5.5, high |
@@ -56,7 +56,7 @@ A new or changed rule, at any time, goes back to 2 for that rule only.
 
 **Tests that matter.** Scico copies Lauren Tan's bug-targeted testing (see [tdd](skills/tdd/SKILL.md)), and proves every result on the real surface ([scico-do-it-works](skills/scico-do-it-works/SKILL.md)): the scico-agent building a slice writes its tests, each only if it names a real bug that no other test catches, red first when the path is cheap, with no quota and no cap. Tests are behavioral, never about the code's shape ([scico-no-peeking-under-the-hood](skills/scico-no-peeking-under-the-hood/SKILL.md)). A bug found in review or CI gets one failing regression test first, then the fix. A rule with no cheap test gets a `verify:` check.
 
-**Decisions that survive.** `.scico/rules.md` holds every rule you state, verbatim, written before Captain replies. `scico/` holds the precise version, one small file per category. Hooks put the mode, the ledger and the index back after compaction.
+**Decisions that survive.** `.scico/rules.md` holds every rule you state, verbatim, written before Captain replies. `docs/` holds the precise version (architecture, decisions, design system), and your business rules live where you keep them, outside the repo or in `docs/rules/`. Hooks put the mode, the ledger and the index back after compaction.
 
 ## ScicoBook
 
@@ -109,7 +109,7 @@ Sorted by importance, most important first. Descriptions are short so they cost 
 
 ## Hooks
 
-- **`SessionStart`** (`scico_mode.py session-start`): after a start, resume or compaction, puts the mode, the ledger and the `scico/` index back
+- **`SessionStart`** (`scico_mode.py session-start`): after a start, resume or compaction, puts the mode, the ledger and the `docs/` index back
 - **`UserPromptSubmit`, `PostToolUse` (Bash)** (`scico_mode.py prompt`, `watch`): remembers Scico mode per session and reminds Captain to ledger every rule
 
 More: [hooks/README.md](hooks/README.md).

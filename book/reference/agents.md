@@ -8,7 +8,7 @@ Agents are the team members. There are six, Captain included. Each has one job. 
 
 | Agent | What it does | Writes files? |
 |---|---|---|
-| **Captain** | Your main chat under Scico mode. Plans, writes the business rules into `scico/`, orchestrates, and delegates all code. Its role lives in the [scico-mode](https://github.com/imhasnainizhar/scico-plugin/blob/main/skills/scico-mode/SKILL.md) skill. | No |
+| **Captain** | Your main chat under Scico mode. Plans, writes the decisions into `docs/`, orchestrates, and delegates all code. Its role lives in the [scico-mode](https://github.com/imhasnainizhar/scico-plugin/blob/main/skills/scico-mode/SKILL.md) skill. | No |
 | [`scico-agent`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/scico-agent.md) | The task executor. Captain leads; a scico-agent runs one task: a slice of the code, a test run, a stub, a script, a fix, a pipeline or an artifact, by a [ScicoBook](scicobook.md) job. Many can run at once. Never prompts you: questions and test-change requests go to Captain. | Production code |
 | [`scico-reviewer`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/scico-reviewer.md) | Reads a change for bugs, security problems and broken rules. | No |
 | [`scico-quality-reviewer`](https://github.com/imhasnainizhar/scico-plugin/blob/main/agents/scico-quality-reviewer.md) | Judges how clean and maintainable the code is. Optional. | No |

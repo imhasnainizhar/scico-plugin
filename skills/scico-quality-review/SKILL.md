@@ -6,7 +6,7 @@ user-invocable: false
 
 # Scico quality review
 
-Not "does it work" (that is `scico-review`) but "will the next person change this safely and fast?" Every complaint carries a cure: the simpler shape, never just the smell. Split along real seams, not at a line number. The best fix often deletes code. Judge by the project's own conventions first (`CLAUDE.md`, `AGENTS.md`, or `rules/style.md` and `rules/architecture.md`); a project rule beats the thresholds below. The user may skip this review.
+Not "does it work" (that is `scico-review`) but "will the next person change this safely and fast?" Every complaint carries a cure: the simpler shape, never just the smell. Split along real seams, not at a line number. The best fix often deletes code. Judge by the project's own conventions first (`CLAUDE.md`, `AGENTS.md`, or the `style` and `architecture` files in `.claude/rules/` or `.agent/rules/`); a project rule beats the thresholds below. The user may skip this review.
 
 **Input:** the diff your agent file names; judge the files it touches in full.
 

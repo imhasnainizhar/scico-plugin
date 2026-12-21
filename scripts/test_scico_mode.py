@@ -65,20 +65,20 @@ class ModeMemory(unittest.TestCase):
         self.assertIn("SCICO MODE IS ON", out)
         self.assertIn("never use npm, use pnpm", out)
 
-    def test_after_compaction_the_scico_index_comes_back_when_the_folder_exists(self):
+    def test_after_compaction_the_docs_index_comes_back_when_the_folder_exists(self):
         sm.set_mode(self.root, "s1", True)
         out = sm.session_start({"session_id": "s1", "source": "compact"}, self.root)
         self.assertNotIn("decided truth", out)
-        os.makedirs(os.path.join(self.root, "scico"))
+        os.makedirs(os.path.join(self.root, "docs"))
         with open(os.path.join(self.root, sm.INDEX_FILE), "w") as f:
-            f.write("# Scico index\n| business/members.md | BR-01..BR-07 | 7 |\n")
+            f.write("# Docs index\n| rules/members.md | BR-01..BR-07 | 7 |\n")
         out = sm.session_start({"session_id": "s1", "source": "compact"}, self.root)
         self.assertIn("decided truth", out)
         self.assertIn("BR-01..BR-07", out)
 
-    def test_a_long_scico_index_is_capped(self):
+    def test_a_long_docs_index_is_capped(self):
         sm.set_mode(self.root, "s1", True)
-        os.makedirs(os.path.join(self.root, "scico"))
+        os.makedirs(os.path.join(self.root, "docs"))
         with open(os.path.join(self.root, sm.INDEX_FILE), "w") as f:
             f.write("\n".join(f"| row {i} |" for i in range(sm.INDEX_LINES + 30)))
         out = sm.session_start({"session_id": "s1", "source": "compact"}, self.root)

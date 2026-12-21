@@ -49,7 +49,7 @@ The scico-agent reads that one job's file and nothing else from the ScicoBook fo
 | `incident` | red CI, failed deploy, broken production | follows `scico-fix-devops-in-midnight`; stops for approval on anything it does not allow |
 | `forensics` | what happened and who or what caused it | an evidence table where every row cites a source; writes the timeline to a file |
 | `prototype` | answer one question | a throwaway spike with a time box, kept out of the real code, reports what to build for real |
-| `design-review` | check the built UI against the chosen design | runs the app, compares each screen and animation with `scico/design-system/`, scores each screen, runs the design checklist; changes no code |
+| `design-review` | check the built UI against the chosen design | runs the app, compares each screen and animation with `docs/design-system/`, scores each screen, runs the design checklist; changes no code |
 | `run-checks` | run tests, the full suite or the review diff | runs only the commands named, fixes nothing, returns pass/fail and the first errors in 10 lines |
 | `open-pr` | turn one finished feature into a pull request | a branch with only its files, small commits, a check that the branch passes alone, a why-first description, then push and PR; never merges |
 | `pamper-pr` | look after an open pull request | stays on the PR: reads CI failures and review comments, fixes what is sound inside its files, merges the base in on conflict, replies on threads; stops when healthy, blocked or closed and reports what it could not settle |

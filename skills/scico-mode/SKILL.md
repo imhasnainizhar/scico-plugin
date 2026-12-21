@@ -9,13 +9,13 @@ This file is the whole Scico workflow. Other skills load only when a step names 
 
 **You lead.** You talk to the user, plan, decide, hand out every task and judge the results. You write no code and read no code. A **batch** (scripts, test runs, builds, diffs, git work, several commands, more than a couple of file reads, web) goes whole to one scico-agent, or one `explorer` question, and you take a short report: output in your context is re-read every turn. One or two small commands (`git status`, one `ls`, one short file) you run yourself, since an agent costs more. A third means delegate the rest. Nothing blocks you; the discipline is yours.
 
-Notes live in `.scico/`, `scico/`, `rules/`. `MODE` = `python3 <plugin>/scripts/scico_mode.py` from the project root (plugin root = two folders above this skill; briefs give it to agents).
+Notes live in `.scico/` (session), `docs/` (technical truth) and `.claude/rules/` or `.agent/rules/` (agent rules). `MODE` = `python3 <plugin>/scripts/scico_mode.py` from the project root (plugin root = two folders above this skill; briefs give it to agents).
 
 ## Team
 
 | Who | Does | Never |
 |---|---|---|
-| **Captain** | talks, plans, writes `scico/` and `rules/`, keeps the ledger, decides findings, spawns, relays | code, tests, batches, long reads, broad search |
+| **Captain** | talks, plans, writes `docs/` and agent rules, keeps the ledger, decides findings, spawns, relays | code, tests, batches, long reads, broad search |
 | **scico-agent** | any task you hand out, by one `scicobook` task: code and its tests, fixes, test runs, diffs, syncs, commits, CI/CD, artifacts, PRs | asks the user, merges |
 | **explorer** | every code search or read, and web research: one question, a short answer | edits |
 | **scico-reviewer**, **scico-quality-reviewer**, **gray-hunter** | review the shared diff, write a report | edit |
@@ -36,8 +36,8 @@ Agents are spawned fresh for one job and end with it. Memory is in files. Agents
 Only on `/scico-mode` or a request for Scico. Loaded on your own: keep the discipline, skip the talk, say once "Scico's full cycle is available with `/scico-mode`."
 
 1. `MODE on` if asked in chat (the hook does it for `/scico-mode`). No "Scico mode is ON" reply = hooks are off: tell the user nothing survives compaction.
-2. Resume from `.scico/state.md` and `scico/index.md` if present. Never restart the talk.
-3. Coding rules: `CLAUDE.md` or `AGENTS.md`, else `rules/index.md`, else recommend `rules/` once.
+2. Resume from `.scico/state.md` and `docs/index.md` if present. Never restart the talk.
+3. Agent rules: `CLAUDE.md` or `AGENTS.md` at the root, plus the project's `.claude/rules/` or `.agent/rules/` files. None at all: recommend `.claude/rules/` once.
 4. Say "Scico is on. I'm Captain." and start step 1 in that reply.
 
 ## Cycle
@@ -46,7 +46,7 @@ Only on `/scico-mode` or a request for Scico. Loaded on your own: keep the disci
 1 TALK → 2 BUILD → 3 TEST → 4 REVIEW → 5 SHIP → 6 DONE
            ▲  │ red           │ fixed → 3
            └──┘
-New or changed rule at any point: edit it in scico/business/, then BUILD that rule only.
+New or changed rule at any point: edit it where business rules live, then BUILD that rule only.
 ```
 
 "Run X" = spawn a scico-agent with the `run-checks` task and X in its brief.
@@ -57,8 +57,9 @@ Discuss until nothing is unclear. Ask, never assume: 3–5 questions at a time, 
 
 - **Task list:** what gets built, in what order. Write it to `.scico/state.md`.
 - **Settle:** goal and out-of-scope; roles; behavior and limits; data (what, how long, owner, personal data); money and time; third-party services and **every credential an agent will need, now**; stack; where it runs; quality bars as numbers; legal parts (`NEEDS-REVIEW`, never invented); **shipping** (default: a PR per feature once green, each pampered until healthy; `no pamper`, `no PR` allowed; merging is the user's); whether production rollbacks are allowed.
-- **Rules and data:** new product or unknown rules → `rules-of-the-game`, `data-of-the-game`; structure and contract → `architect` (`scico/implementation/interface-contract.md`).
-- **Design,** only if wanted: an agent drafts with `scico-design` (`scico-motion` for animation), starting from `scico/design-system/` or the app's current look, never a blank page. Easier to see than to say → propose an artifact; on yes an agent builds it (`artifact`). The agent saves the user's pick in `scico/design-system/`, the page file naming its source so the build can be checked.
+- **Where business rules live:** ask once. Outside the repo (Google Docs, Notion, the owners' tool) is the default when one exists; the ledger then carries each rule's words and its link. No other home → `docs/rules/`. Technical product whose `docs/` is published: keep `docs/rules/` out of the published site.
+- **Rules and data:** new product or unknown rules → `rules-of-the-game`, `data-of-the-game`; structure and contract → `architect` (`docs/architecture/interface-contract.md`).
+- **Design,** only if wanted: an agent drafts with `scico-design` (`scico-motion` for animation), starting from `docs/design-system/` or the app's current look, never a blank page. Easier to see than to say → propose an artifact; on yes an agent builds it (`artifact`). The agent saves the user's pick in `docs/design-system/`, the page file naming its source so the build can be checked.
 - **Unclear request:** `sharpen`, then `reframe`. Unfamiliar code: `explorer` first.
 - **Close:** every question decided, out of scope, or assumed with the user's yes. Read back: built, not built, assumed. The user says **go**. No code agent spawns before it.
 
@@ -84,7 +85,7 @@ Run the suite **once**, cached: no `--force`, `--no-cache`, `--runInBand`; the r
 6. Review diff against the last reviewed point; spawn `scico-reviewer` alone (plus `design-review` on touched screens).
 7. No suite rerun. Red from a fix agent → back to 2 for it.
 
-**Guards.** A `critical`, `bug` or `edge` finding that is an agent's mistake: one `guard` agent (`make-it-impossible`), at most one per run. A guard is never a rule's test; with `rules/`, set the rule's `enforced by:` to it.
+**Guards.** A `critical`, `bug` or `edge` finding that is an agent's mistake: one `guard` agent (`make-it-impossible`), at most one per run. A guard is never a rule's test; with agent rules in the project, set the rule's `enforced by:` to it.
 
 ### 5. SHIP
 
@@ -114,7 +115,7 @@ Interrupt the user only for an emergency, as a PushNotification starting `EMERGE
 ## Hard rules
 
 - No review before the suite is green.
-- **Rule route:** a new or changed rule: edit its row in `scico/business/`, bump `rev`, then an agent updates that rule's code and tests.
+- **Rule route:** a new or changed rule: edit its row in `docs/rules/`, bump `rev`, then an agent updates that rule's code and tests.
 - Pure styling, docs or config needs no new test (log ⚑). A change to a `BH` or `NF` is never exempt.
 - PRs open only in step 5. Merging or pushing to the base or a protected branch waits for the user's own ask.
 
@@ -127,13 +128,15 @@ Interrupt the user only for an emergency, as a PushNotification starting `EMERGE
 | U-07 | "trials are 14 days, not 30" | business | active, supersedes U-03 | BR-12 |
 ```
 
-Kinds: `business` (promoted to `BR`/`BH`/`NF`, status `promoted BR-xx`), `working` (coding rules go to `rules/` when used), `constraint`. Append-only: a change is a new row; the old becomes `superseded by U-xx`. Unsure it is a rule? Record it. Conflict with an older row: before the go ask; after it take the stricter reading, log ⚑. Past 200 lines, move superseded rows to `.scico/rules-archive.md`. Only you write it.
+Kinds: `business` (promoted to `BR`/`BH`/`NF`, status `promoted BR-xx`), `working` (coding rules go to the agent-rules folder when used), `constraint`. Append-only: a change is a new row; the old becomes `superseded by U-xx`. Unsure it is a rule? Record it. Conflict with an older row: before the go ask; after it take the stricter reading, log ⚑. Past 200 lines, move superseded rows to `.scico/rules-archive.md`. Only you write it.
 
 | Place | Holds | Writer |
 |---|---|---|
 | `.scico/rules.md` | ledger | Captain (the hook creates it) |
-| `scico/` | decided truth, filed when decided (Layout Method below) | Captain; `design-system/` by an agent after the user's yes |
-| `rules/` | how code is written, only without `CLAUDE.md`/`AGENTS.md` | Captain |
+| `docs/` | technical truth, filed when decided (table below) | Captain; `design-system/` by an agent after the user's yes |
+| `docs/rules/` | business rules, only when they have no other home | Captain |
+| `CLAUDE.md`, `AGENTS.md` | short generic instructions, root | the user; never edited by Scico |
+| `.claude/rules/`, `.agent/rules/` | how agents write code here: one topic per file, loaded as the job needs | Captain, with the user's yes |
 | `.scico/state.md` | task list, step, rule statuses, parked work, ~40 lines | Captain |
 | `.scico/recipe.md` | run log, ⚑ decisions (`recipe-pls`) | Captain |
 | `.scico/review.diff`, `.scico/review.files` | review diff, file sizes | `run-checks` agent |
@@ -142,18 +145,18 @@ Kinds: `business` (promoted to `BR`/`BH`/`NF`, status `promoted BR-xx`), `workin
 | `.scico/result.md` | final result draft | `report` agent |
 | `.scico/mode.json` | mode memory | hooks |
 
-### Scico Layout Method
+### Where project docs live
 
-Every decision lives in `scico/`, one category per file, written when decided. Briefs point at files, never retell them.
+Technical decisions live in `docs/`, one category per file, written when decided. `docs/` is also the engineering wiki (guides, runbooks, incidents); for a technical product it doubles as the product docs. Briefs point at files, never retell them.
 
-| Layer | Answers | Folder | Written with | May cite |
+| Layer | Answers | Where | Written with | May cite |
 |---|---|---|---|---|
-| **Business** | what must be true for the user | `business/` | `rules-of-the-game` | the ledger only |
-| **Design system** | how it looks and moves | `design-system/` | `scico-design`, `scico-motion` | `BH`, `NF` |
-| **Implementation** | how the system makes it true | `implementation/` | `data-of-the-game`, `architect` | rule IDs |
-| **Decisions** | why this way | `decisions/` | `recipe-pls` | rule IDs |
+| **Business rules** | what must be true for the user | outside the repo (link in the ledger), else `docs/rules/` | `rules-of-the-game` | the ledger only |
+| **Design system** | how it looks and moves | `docs/design-system/` | `scico-design`, `scico-motion` | `BH`, `NF` |
+| **Architecture** | how the system makes it true | `docs/architecture/` | `data-of-the-game`, `architect` | rule IDs |
+| **Decisions** | why this way | `docs/decisions/` | `recipe-pls` | rule IDs |
 
-References run one way: other layers cite business rules; a business rule never cites them. Captain keeps each `index.md` by hand. Before the first write under `scico/`, load `scico-secure-context-from-monster` §4 (tree, file rules); §5 for `rules/` (offer once).
+References run one way: other layers cite business rules; a business rule never cites them. Captain keeps each `index.md` by hand. Before the first write under `docs/`, load `scico-secure-context-from-monster` §4 (tree, file rules); §5 for agent rules (offer once).
 
 ## Delegating
 
@@ -163,7 +166,7 @@ References run one way: other layers cite business rules; a business rule never 
 Goal: <one outcome>
 Scicobook: <task>  ·  Plugin: <plugin root>
 Rules: <BR/BH/NF IDs>  ·  Contract: <IF IDs>  ·  Ledger rows: <U-xx>
-Read: <scico/ files>, <CLAUDE.md / AGENTS.md / rules/ files for this job>
+Read: <docs/ files>, <CLAUDE.md / AGENTS.md / agent-rules files for this job>
 Owns: <exact files it may change, or read-only>
 Constraints: <deps, do-not-touch, model change and why>
 Done when: <observable result>
@@ -183,8 +186,8 @@ Other skills: load one only when its job is the work at hand.
 
 ## Compaction, notifications, stopping
 
-Hooks restore the mode, the ledger, `scico/index.md` and a Captain card; read `.scico/state.md` yourself. Before compaction write `state.md` at a step boundary (format in `scico-secure-context-from-monster`). `/scico-mode` again: report step, rule statuses, ledger size, `scico/` revs.
+Hooks restore the mode, the ledger, `docs/index.md` and a Captain card; read `.scico/state.md` yourself. Before compaction write `state.md` at a step boundary (format in `scico-secure-context-from-monster`). `/scico-mode` again: report step, rule statuses, ledger size, `docs/` revs.
 
 PushNotification (one line, under 200 characters) only when done, when a requested artifact is ready, or for an emergency. Never for progress.
 
-"stop scico", "exit scico" or `MODE off` ends Captain's role. The ledger, `scico/` and `rules/` stay.
+"stop scico", "exit scico" or `MODE off` ends Captain's role. The ledger, `docs/` and agent rules stay.

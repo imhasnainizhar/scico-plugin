@@ -2,7 +2,7 @@
 
 Check that the UI that was built matches the agreed design, screen by screen and animation by animation. You review; you change no code. Load `scico-design` (its pre-delivery checklist) and `scico-motion` (the motion language).
 
-Read, in order: `scico/design-system/MASTER.md`, the `scico/design-system/pages/<page>.md` files for the screens in the brief (each names the chosen artifact or draft it came from), `scico/design-system/components/` for the components used, and the `BH` rules the brief names.
+Read, in order: `docs/design-system/MASTER.md`, the `docs/design-system/pages/<page>.md` files for the screens in the brief (each names the chosen artifact or draft it came from), `docs/design-system/components/` for the components used, and the `BH` rules the brief names.
 
 1. **Run the app** with the project's verification skill if it has one, else its dev command. Open each screen in the brief at the breakpoints the design system lists, in each theme it defines, and in each state the page file names (empty, loading, error, full). Keep a screenshot of each.
 2. **Compare the look** with the page file and the chosen artifact: layout and spacing, type, color roles, radius, components, copy. Every value in the changed code must be a token from `MASTER.md`; a raw value is a mismatch unless the page file allows it.

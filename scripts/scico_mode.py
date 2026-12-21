@@ -9,7 +9,7 @@
   session-start  SessionStart hook: after compaction or resume, says the mode is on and prints the rules ledger
 
 State lives in the project: `.scico/mode.json` (which sessions are on) and `.scico/rules.md` (the ledger). After
-compaction the banner also prints `scico/index.md`, the map of the project's decided truth, when it exists.
+compaction the banner also prints `docs/index.md`, the map of the project's decided truth, when it exists.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import time
 MODE_FILE = os.path.join(".scico", "mode.json")
 LEDGER_FILE = os.path.join(".scico", "rules.md")
 LEDGER_LINES = 200
-INDEX_FILE = os.path.join("scico", "index.md")
+INDEX_FILE = os.path.join("docs", "index.md")
 INDEX_LINES = 40
 STALE_SECONDS = 30 * 24 * 3600
 SCRIPT_WORD = re.compile(r"scico_mode(\.py)?$")
@@ -46,15 +46,15 @@ this card is not enough.
 - Small tasks: slices of about 10 turns, never one giant task; split opus work, keep only the complex core on opus.
 - Tests: scico-agents write only tests that catch a named bug (no cap, no quota), failing first when the path is cheap; a bug found in review gets one regression test in its fix; cached runner, only what depends on the change. Every agent is spawned fresh.
 - Ledger first: append each rule the user states, verbatim, to .scico/rules.md before you reply.
-- A new or changed rule: update it in scico/business/, then a scico-agent updates that rule's code and tests.
+- A new or changed rule: update it where the business rules live, then a scico-agent updates that rule's code and tests.
 - Resume from .scico/state.md; never restart the talk."""
 
 LEDGER_HEADER = """# Scico rules ledger
 
 Every rule, preference, constraint and decision the user stated, verbatim, in the order they said it.
 Append-only: a changed rule gets a new row, and the old row's status becomes `superseded by U-xx`.
-Kinds: business (promote to BR/BH/NF in scico/business/), working (how we work; coding rules go to rules/ when the
-project uses it), constraint (scope, limits: scico/scope-and-constraints.md).
+Kinds: business (promote to BR/BH/NF, filed where the project keeps its business rules), working (how we work; coding rules go to .claude/rules/ or .agent/rules/ when
+the project uses them), constraint (scope, limits).
 
 | id | said (verbatim) | kind | status | lives in |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ def ledger(root: str) -> str:
 
 
 def project_index(root: str) -> str:
-    """The map of the project's decided truth (scico/index.md), capped, or "" when the folder is not in use."""
+    """The map of the project's decided truth (docs/index.md), capped, or "" when the folder is not in use."""
     try:
         with open(os.path.join(root, INDEX_FILE)) as f:
             lines = f.read().splitlines()
@@ -145,7 +145,7 @@ def rule_count(root: str) -> int:
 def reminder(root: str) -> str:
     return (f"[Scico mode is ON in this session. You are Captain (skill scico-mode). If this message states a rule, "
             f"preference, constraint or decision, append it verbatim to {LEDGER_FILE} as the next U-xx row before you "
-            f"reply, then file it in its scico/ category file. Captain orchestrates: delegate all code to scico-agents. "
+            f"reply, then file it where it belongs (business rules: where the project keeps them; technical decisions: docs/). Captain orchestrates: delegate all code to scico-agents. "
             f"Ledger: {rule_count(root)} rules.]")
 
 

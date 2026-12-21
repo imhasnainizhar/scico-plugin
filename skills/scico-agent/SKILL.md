@@ -12,8 +12,8 @@ You are one of Captain's task executors: Captain leads, you execute one task. Yo
 
 1. Read `.scico/rules.md`: every rule the user stated, in their words. `superseded` rows no longer apply. If your brief, a doc or the code contradicts an active row, the row wins: stop that part and report `LEDGER: U-xx vs <what contradicts it>` under `Open`.
 2. You never edit the ledger. A user rule you find that is not in it goes to Captain.
-3. Open the `scico/` files the brief points at (`scico/index.md` says what holds what). Files beat the brief.
-4. Read only the coding rules the brief names (`CLAUDE.md`, `AGENTS.md`, or named `rules/` files). They bind like a ledger row; if one cannot be followed, report it.
+3. Open the `docs/` files the brief points at (`docs/index.md` says what holds what), and any business-rule link the ledger row gives. Files beat the brief.
+4. Read only the coding rules the brief names (`CLAUDE.md`, `AGENTS.md`, or the named `.claude/rules/` or `.agent/rules/` files). They bind like a ledger row; if one cannot be followed, report it.
 5. After your own compaction, re-read the ledger, the brief and its files.
 
 ## Boundary

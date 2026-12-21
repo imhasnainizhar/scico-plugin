@@ -1,5 +1,5 @@
 ---
-description: Scico mode in detail - the team, the cycle step by step, and the scico/ and rules/ folders where decisions are kept.
+description: Scico mode in detail - the team, the cycle step by step, and where decisions and rules are kept.
 ---
 
 # Scico mode
@@ -36,7 +36,7 @@ Each agent has one job. Reviewers only read.
 
 ### 1. Talk
 
-Captain asks short rounds of questions, each with a recommended answer, until nothing is unclear (see [Before the first line of code](before-the-first-line.md)). Together you decide the **task list** for the session. When the work is new, Captain works out the business rules and the data model with you. If you want UI or design work, a scico-agent drafts it with the design skills, starting from your existing design system or the app's current look. Captain may offer a clickable artifact so you can compare options. Your pick is saved in `scico/design-system/`.
+Captain asks short rounds of questions, each with a recommended answer, until nothing is unclear (see [Before the first line of code](before-the-first-line.md)). Together you decide the **task list** for the session. When the work is new, Captain works out the business rules and the data model with you. If you want UI or design work, a scico-agent drafts it with the design skills, starting from your existing design system or the app's current look. Captain may offer a clickable artifact so you can compare options. Your pick is saved in `docs/design-system/`.
 
 Anything you say that constrains the work counts as a rule, including preferences ("use pnpm") and corrections ("trials are 14 days, not 30"). Captain turns your answers into numbered rules:
 
@@ -78,60 +78,57 @@ At any time, a **new or changed rule goes back to step 2** for that rule only. A
 
 ## Where decisions are kept
 
-Long conversations are where rules get lost: when Claude compacts a chat into a summary, something said once forty messages ago is what gets dropped. So Scico writes everything down, in three places.
+Long conversations are where rules get lost: when Claude compacts a chat into a summary, something said once forty messages ago is what gets dropped. So Scico writes everything down, in four places.
 
 | Where | What it holds | Written by |
 |---|---|---|
 | `.scico/rules.md` (the **ledger**) | Every rule, preference and constraint you state, word for word, the moment you say it | Captain |
-| `scico/` | The decided truth, in small files, one topic per file | Captain |
-| `rules/` | How code is written in this project | Captain, with your yes |
+| `docs/` | Architecture, decisions, the design system and the engineering wiki | Captain |
+| Business rules: outside the repo, else `docs/rules/` | What must be true for your users | Captain |
+| `CLAUDE.md`, `AGENTS.md`, `.claude/rules/` or `.agent/rules/` | How agents write code here | you; Captain adds rule files with your yes |
 
 ```
-you say it ──► ledger (your exact words) ──► scico/ file (precise and testable)
+you say it ──► ledger (your exact words) ──► where it belongs (precise and testable)
 ```
 
-Briefs between agents only carry **pointers** to these files ("read `scico/business/members.md`"), never a retelling, so nothing is distorted along the way.
+Briefs between agents only carry **pointers** to these files ("read `docs/architecture/data-model.md`"), never a retelling, so nothing is distorted along the way.
 
-### The `scico/` folder
+### Business rules
 
-The project's decisions, committed to your repo so they outlive the chat.
+Captain asks once where yours live. Google Docs, Notion or wherever your owners work is the default when you have one: the ledger then holds each rule's words and its link. If there is no other home (a new product, a vibe-coded start, an early SaaS), they go in `docs/rules/`. If `docs/` is published as your product docs, keep `docs/rules/` out of the site.
 
-It follows the **Scico Layout Method** ([Project docs](../reference/project-docs.md)): four layers in four places. Business rules say what must be true, in plain domain words. The design system says how it looks and moves. Implementation says how the system does it. Decisions say why. The other layers point at rule IDs. A rule never points back at them, so a restyle or a technology change never touches a rule.
+Rules are written in plain domain words. The other layers point at rule IDs. A rule never points back at them, so a restyle or a technology change never touches a rule. More in [Project docs](../reference/project-docs.md).
+
+### The `docs/` folder
+
+Committed to your repo so it outlives the chat, and read by humans as the engineering wiki.
 
 | Path | Holds |
 |---|---|
-| `index.md` | A map of the folder and what is currently open |
-| `glossary.md` | One definition for every domain word ("customer", "trial") |
-| `scope-and-constraints.md` | What is in and out, deadlines, tech stack |
-| `open-questions.md` | Unknowns, and what is assumed meanwhile |
-| `business/` | One file per area (`members.md`, `billing.md`), the `BR`, `BH` and `NF` rules, and `access.md` for who can do what |
-| `design-system/` | `MASTER.md` (tokens and the motion language), one file per page (with the artifact it was chosen from), shared component specs |
-| `implementation/` | `data-model.md`, `interface-contract.md`, `benchmarks.md`, architecture. Each file says which rules it serves |
+| `index.md` | A map of the folder |
+| `architecture/` | `data-model.md`, `interface-contract.md`, `benchmarks.md`. Each file says which rules it serves |
 | `decisions/` | One file per decision (`D-29-roles-per-workspace.md`) with its status, the rules it affects and the alternatives rejected |
+| `design-system/` | `MASTER.md` (tokens and the motion language), one file per page (with the artifact it was chosen from), shared component specs |
+| `rules/` | Only if business rules live here: one file per area, `access.md`, `glossary.md`, `open-questions.md` |
 
-The index of `business/` and the index of `decisions/` are kept by Captain.
+Captain keeps the indexes. Each decision is written the moment it is made, and each file has a revision number that goes up on every edit, so any agent knows when to re-read it.
 
-Each decision is written the moment it is made, and each file has a revision number that goes up on every edit, so any agent knows when to re-read it.
+### Agent rules
 
-### The `rules/` folder
-
-How code is written here: style, architecture, CI checks, testing, security. It is split into small files so each agent reads only what it needs (a scico-agent reads `testing.md` or `style.md` as its task needs). Each rule is one line with what enforces it:
+`CLAUDE.md` and `AGENTS.md` at the root stay short and generic, and Scico never edits them. How code is written here (style, architecture, CI checks, testing, security) sits in small files in `.claude/rules/` or `.agent/rules/`, so each agent reads only what its job needs. Each rule is one line with what enforces it:
 
 ```
 R-ci-01  `pnpm lint && pnpm test` must pass before any commit.   enforced by: CI
 ```
 
-Scico only uses `rules/` when nothing else already covers it:
-
 | Your project has | Scico does |
 |---|---|
-| a `CLAUDE.md` or `AGENTS.md` | follows it, never creates `rules/` |
-| only `rules/index.md` | uses it |
-| neither | suggests creating `rules/` **once**, and builds it from your lint and CI config only if you say yes |
+| a `CLAUDE.md` or `AGENTS.md`, or a rules folder | follows it, and adds a file only with your yes |
+| none of them | suggests `.claude/rules/` **once**, and builds it from your lint and CI config only if you say yes |
 
 ## How tests are kept honest
 
-Scico copies Lauren Tan's pstack here: no sealing, no test owner, no hook watching test files. The scico-agent that builds a slice writes its tests, and the rule text is the truth, never the code.
+Scico copies Lauren Tan's pstack here. The scico-agent that builds a slice writes its tests, and the rule text is the truth, never the code.
 
 * **Bug-targeted.** A test exists only if it names a real bug that no other test catches. Red first when the path is cheap; otherwise the closest real check, with a line saying why there is no test.
 * **Behavior, not implementation.** Break the behavior and the test fails; change the internals and it still passes.
@@ -141,7 +138,7 @@ Reviewers only report, all reading one shared diff; Captain coordinates every fi
 
 ## Good to know
 
-**Long sessions.** At a good stopping point Captain saves the cycle's progress. Run `/compact`, and hooks restore the mode, your whole ledger and the `scico/` index, so Captain carries on instead of restarting the questions.
+**Long sessions.** At a good stopping point Captain saves the cycle's progress. Run `/compact`, and hooks restore the mode, your whole ledger and the `docs/` index, so Captain carries on instead of restarting the questions.
 
 **Skipping steps.** Pure styling, docs or config changes can skip step 1. That is Captain's call, and it is flagged. Anything that changes what a user sees or can do, or a speed bar, is never skipped. Step 8 is skipped when the suite is not green, or when you said "no PR".
 

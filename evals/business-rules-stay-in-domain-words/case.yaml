@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: business-rules-stay-in-domain-words
-description: Under /scico-mode, a user who mixes rules and mechanism in one message gets two layers: domain-word rules in scico/business/, the mechanism in scico/implementation/.
+description: Under /scico-mode, a user who mixes rules and mechanism in one message gets two layers: domain-word rules in docs/rules/, the mechanism in docs/architecture/.
 tags: [docs, layers]
 execution:
   max_turns: 15
