@@ -5,64 +5,63 @@ description: Write the rulebook for what is being built with the user, as number
 
 # Rules of the game
 
-A game has players, a board, legal moves, fouls and a way to score. So does your product. The rulebook (where the project keeps its business rules: outside the repo, else `docs/rules/`, one file per area such as `members.md` or `billing.md`) is the contract between the user, Captain and the scico-agents: **a behavior that is not in it is not guaranteed.** Captain proposes, the user decides, the reviewers check the build against it.
+The rulebook is the contract between the user, Captain and the scico-agents: **a behavior that is not in it is not guaranteed.** Captain proposes, the user decides, reviewers check the build against it.
 
-## Interview: one question set per part of the game
+**Where it lives:** the user's own tool when the workflow attaches one (Google Docs, Notion, …); otherwise `rules/` at the repo root, one file per area (`members.md`, `billing.md`). Ask once; the ledger records the choice.
 
-3–5 questions at a time, each with a proposed default the user can accept with a yes.
+## Interview
 
-| Part of the game | Ask |
+3–5 questions at a time, each with a default the user accepts with "yes".
+
+| Ask about | Questions |
 |---|---|
-| **Players** | who acts, with which roles, and is there an override? |
-| **Pieces and positions** | which objects matter, which states can each be in, which moves between states are legal? |
-| **A clean play** | step by step, what does success look like? |
-| **Fouls** | what must never happen, even for an admin? |
-| **Limits** | amounts, quotas, rates, sizes, deadlines, currencies |
-| **Replays and appeals** | cancel, refund, retry, partial failure, dispute, expiry |
-| **The clock** | whose time zone, and what happens at exactly the boundary? |
-| **Referee of record** | which system is the truth for each fact, and what if two disagree? |
-| **The scoreboard** | what is logged, and for how long |
-| **Quality bars** | speed at what load, who must be able to use it, what stays secret from whom. A number or a checkable standard, or leave it out |
+| Players | who acts, with which roles, any override? |
+| Pieces | which objects matter, their states, which moves between states are legal? |
+| A clean play | what does success look like, step by step? |
+| Fouls | what must never happen, even for an admin? |
+| Limits | amounts, quotas, rates, sizes, deadlines, currencies |
+| Replays | cancel, refund, retry, partial failure, dispute, expiry |
+| The clock | whose time zone, and what happens exactly at the boundary? |
+| Truth | which system is the truth for each fact; what if two disagree? |
+| Scoreboard | what is logged, for how long |
+| Quality bars | speed at what load, who must be able to use it, what stays secret. A number or a checkable standard, or leave it out |
 
-## How a rule is written
+## Writing a rule
 
 ```
 ## Orders
-BR-07  Actor: customer. When an order is SHIPPED, cancel is rejected; the customer may open a return instead.
-BR-08  Actor: system. A return can be opened within 30 days of DELIVERED, in the store's time zone, inclusive.
-BH-03  After a declined card, the user sees "Card declined" and can retry without re-entering the address.
-NF-01  Applying a coupon responds in ≤ 300 ms at p95 with 50 concurrent users.
+Actor: customer. When an order is SHIPPED, cancel is rejected; the customer may open a return instead.
+After a declined card, the user sees "Card declined" and can retry without re-entering the address.
+Applying a coupon responds in ≤ 300 ms at p95 with 50 concurrent users.
 ```
 
 | Kind | Holds |
 |---|---|
 | `BR` | what must be true: actor, condition, observable outcome |
 | `BH` | what a user or caller observes: screens, responses, messages, timings |
-| `NF` | a quality bar with a number or a checkable standard (WCAG 2.2 AA, zero serious axe violations) |
+| `NF` | a quality bar with a number or checkable standard (WCAG 2.2 AA) |
 
-- **Domain words only.** A rule says what a user or caller can see or do. Tables, columns, endpoints, status codes, JSON, libraries and frameworks belong in `docs/architecture/`, never here, and a rule never cites an implementation file or a decision. Test: someone who uses the product can confirm the rule without reading code. Technical words (table, column, endpoint, API, SQL, JSON, HTTP, status code, database, schema, JWT, UUID, library names) are a sign the rule is about the mechanism: reword it, unless the word is a real domain word (a restaurant "table"). Limits are rules ("10 invites per minute"); the mechanism that enforces them is not. One area per file; split a file that passes 300 lines.
-- **Testable or it is not a rule.** One rule, one behavior; an "and" usually means two rules.
-- **Fouls are the most valuable rules:** they produce the best tests.
-- **Stable IDs.** Never renumber; retire with `~~BR-05~~ replaced by BR-12`. Numbers carry units and inclusivity.
-- **Status tags** on the line, so `coverage` can read them: `BR-09 ASSUMED 2026-12-13: …`, `OBSERVED: …`, `DEFERRED by <user> 2026-12-13: …`, `NEEDS-REVIEW: …`. At the full-suite check: an active or `ASSUMED` rule needs GREEN tests (`ASSUMED` is listed for the user to confirm); `OBSERVED` and `NEEDS-REVIEW` block until confirmed, rewritten or deferred; `DEFERRED` needs no test.
-- One word, one meaning: `glossary.md` is binding. Sections: Rules, Glossary, State diagrams (Mermaid), Assumptions, Open questions.
+- **Domain words only.** Someone who uses the product can confirm the rule without reading code. Tables, endpoints, status codes, JSON, libraries belong in `docs/architecture/`; a rule never cites them. A limit is a rule ("10 invites per minute"); its mechanism is not.
+- **Testable, one behavior each.** An "and" usually means two rules. Fouls are the most valuable rules.
+- **Retire, don't rewrite:** strike the old rule and point to its replacement. Numbers carry units and inclusivity.
+- **Status tags** on the line: `ASSUMED <date>`, `OBSERVED`, `DEFERRED by <user> <date>`, `NEEDS-REVIEW`. An active or `ASSUMED` rule needs GREEN tests; `OBSERVED` and `NEEDS-REVIEW` block until confirmed or deferred; `DEFERRED` needs none.
+- One area per file, split past 300 lines. `glossary.md` is binding: one word, one meaning.
 
-## House rules to always settle
+## Always settle
 
-- **Legal moves:** list every allowed transition per state machine; any move not listed is a foul, and that is a rule too.
-- **Money:** currency, rounding mode and the order of fees, taxes and discounts.
-- **Permissions:** a role × action matrix in `docs/rules/access.md` once there are two roles. Roles are the rows, actions are the columns, and each cell names the rule that grants or denies it. A role or action missing from the matrix is not allowed.
-- **Two rules apply at once:** a precedence rule decides.
-- **Retries:** what a duplicate request does.
+- **Legal moves:** list every allowed transition per state machine; an unlisted move is a foul.
+- **Money:** currency, rounding, order of fees, taxes, discounts.
+- **Permissions:** a role × action matrix (`access.md`) from two roles up; a missing cell is denied.
+- **Precedence** when two rules apply; **retries**: what a duplicate request does.
 
-## When the game is unclear
+## When unclear
 
 | Situation | Do |
 |---|---|
-| "Make it work like app X" | Extract the specific behaviors as rules and confirm each |
-| The user cannot decide | Propose the safest default, mark `ASSUMED`, move on |
-| Existing code, no rules | Write rules from current behavior, mark `OBSERVED`, ask which are intended |
-| Law or regulation involved | `NEEDS-REVIEW`; never invent legal requirements |
-| A rule changes mid-build | Update the row, log it in `recipe-pls`; a scico-agent updates that rule's code and tests (`scico-mode`) |
+| "Work like app X" | extract the specific behaviors as rules, confirm each |
+| User cannot decide | propose the safest default, mark `ASSUMED` |
+| Code exists, no rules | write rules from current behavior, mark `OBSERVED`, ask which are intended |
+| Law or regulation | `NEEDS-REVIEW`; never invent legal requirements |
+| Rule changes mid-build | update it, log in `recipe-pls`; an agent updates its code and tests |
 
-Done when every behavior in scope has a rule, every state machine lists its moves, open questions are answered or explicitly assumed, and no rule contradicts another. Next: `data-of-the-game`.
+Done when every behavior in scope has a rule, every state machine lists its moves, open questions are answered or assumed, and no rule contradicts another. Next: `data-of-the-game`.
