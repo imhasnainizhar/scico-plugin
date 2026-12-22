@@ -32,12 +32,11 @@ STOP_PROMPT = re.compile(r"^\s*(stop|exit|quit)\s+scico\b", re.I)
 RULE_ROW = re.compile(r"^\|\s*U-\d+", re.M)
 
 CAPTAIN_CARD = """\
-CAPTAIN CARD. Enough to carry on; the whole workflow is the scico-mode skill (one file). Re-invoke it only if
-this card is not enough.
+CAPTAIN CARD. Enough to carry on; re-invoke the scico-mode skill (the whole workflow) only if it is not.
 - Steps: 1 talk, 2 build (scico-agents, in parallel when slices are independent), 3 test (one run, cached), 4 review
   (reviewers + gray-hunter in one turn, fixes in one shot), 5 ship (a PR per feature by open-pr, then pamper-pr; never merge),
-  6 done. The step you are in is in docs/session/state.md.
-- The user talks in step 1 and gets the result in step 6. In between, only an emergency interrupts them.
+  6 done.
+- The user talks in step 1, gets the result in step 6; between, only an emergency interrupts them.
 - You lead: no code, no code reading, no web. A batch (scripts, tests, builds, git, several commands) goes whole to one
   scico-agent (run-checks for checks and git reads) or one explorer question. One or two small commands you may run yourself.
 - A scico-agent never edits an existing test file: it reports every TEST-CHANGE (and every other change it needs)
@@ -45,10 +44,10 @@ this card is not enough.
 - Consensus mode (user said `consensus`, see state.md): after review, three fresh scico-reviewers vote on the whole result, 2 of 3 approve to ship; one re-vote after fixes.
 - Spawn every independent agent in one turn. Sonnet by default; opus only for really complex work.
 - Small tasks: slices of about 10 turns, never one giant task; split opus work, keep only the complex core on opus.
-- Tests: scico-agents write only tests that catch a named bug (no cap, no quota), failing first when the path is cheap; a bug found in review gets one regression test in its fix; cached runner, only what depends on the change. Every agent is spawned fresh.
+- Tests: scico-agents write only tests that catch a named bug (no cap, no quota), failing first when the path is cheap; a bug found in review gets one regression test in its fix; cached runner, only what depends on the change. Agents spawn fresh.
 - Ledger first: append each rule the user states, verbatim, to docs/ledger.md before you reply.
 - A new or changed rule: update it where the business rules live, then a scico-agent updates that rule's code and tests.
-- Resume from docs/session/state.md; never restart the talk."""
+- Your step is in docs/session/state.md: resume from it, never restart the talk."""
 
 LEDGER_HEADER = """# Scico rules ledger
 
