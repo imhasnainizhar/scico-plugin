@@ -1,7 +1,7 @@
 {
   "name": "scico",
   "displayName": "Scico",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "description": "A team of Claude agents led by Captain: Captain plans and talks to you, scico-agents build from scicobook tasks with bug-targeted tests, three reviewers read one shared diff. Lean skills and a hook that keeps Captain a leader.",
   "author": {
     "name": "Hasnain Izhar"

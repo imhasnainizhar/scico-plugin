@@ -104,8 +104,8 @@ Sorted by importance, most important first. Descriptions are short so they cost 
 | 33 | `scicobook` | \* The 23 fixed jobs scico-agents run: `feature-slice`, `feature`, `bug-fix`, `refactor`, `hit-the-target`, `review-fix`, `guard`, `stub-contract`, `merge-sync`, `migration`, `ci-cd`, `build-artifact`, `incident`, `forensics`, `prototype`, `planning`, `evaluation`, `triage`, `report`, `design-review`, `run-checks`, `open-pr`, `pamper-pr` |
 | 34 | `scico-agent` | \* A scico-agent's boundary (Captain's task executor) |
 | 35 | `scico-secure-context-from-monster` | \* Keeping the context lean |
-| 36 | `scico-review` | \* Rubric for the bug and security reviewer |
-| 37 | `scico-quality-review` | \* Rubric for the maintainability reviewer |
+| 36 | `scico-review` | Review a diff for bugs and security; also the reviewer's rubric |
+| 37 | `scico-quality-review` | Review a diff for maintainability; also the reviewer's rubric |
 | 38 | `gray-hunter` | \* Rubric for the comment hunter |
 | 39 | `arena-of-legends` | Contested design: same prompt to parallel scico-agents, each solution reviewed end to end, best one chosen |
 

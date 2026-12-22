@@ -1,12 +1,19 @@
 ---
 name: scico-review
-description: Internal. Rubric for scico-reviewer: bugs, security and broken rules in a diff.
-user-invocable: false
+description: Review the current diff for bugs, security holes and broken project rules. Also the scico-reviewer rubric.
 ---
 
 # Scico review
 
 A finding without a failure scenario is an opinion. Ship only findings you can make fail: an input or state that leads to a wrong output, crash or exposure.
+
+## Run directly
+
+A person asked for this review (you are not the `scico-reviewer` agent):
+
+1. Base: the one they name, else the default branch. Write `git diff <merge-base>` to `docs/session/review.diff` (untracked files too). Empty diff: say so and stop.
+2. Spawn `scico:scico-reviewer` on it and relay its summary and report path. No agent tool: review it yourself with the rubric below and answer in chat.
+3. Do not fix anything unless they ask.
 
 ## Gather
 

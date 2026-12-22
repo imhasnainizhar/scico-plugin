@@ -1,7 +1,6 @@
 ---
 name: scico-quality-review
-description: Internal. Rubric for scico-quality-reviewer: structure, size, naming and AI slop in a diff.
-user-invocable: false
+description: Review the current diff for maintainability (structure, size, naming, AI slop). Also the scico-quality-reviewer rubric.
 ---
 
 # Scico quality review
@@ -9,6 +8,14 @@ user-invocable: false
 Not "does it work" (that is `scico-review`) but "will the next person change this safely and fast?" Every complaint carries a cure: the simpler shape, never just the smell. Split along real seams, not at a line number. The best fix often deletes code. Judge by the project's own conventions first (`CLAUDE.md`, `AGENTS.md`, or the `style` and `architecture` files in `.claude/rules/` or `.agent/rules/`); a project rule beats the thresholds below. The user may skip this review.
 
 **Input:** the diff your agent file names; judge the files it touches in full.
+
+## Run directly
+
+A person asked for this review (you are not the `scico-quality-reviewer` agent):
+
+1. Base: the one they name, else the default branch. Write `git diff <merge-base>` to `docs/session/review.diff` (untracked files too). Empty diff: say so and stop.
+2. Spawn `scico:scico-quality-reviewer` on it and relay its summary and report path. No agent tool: review it yourself with the rubric below and answer in chat.
+3. Do not fix anything unless they ask.
 
 ## Smell, then cure
 
